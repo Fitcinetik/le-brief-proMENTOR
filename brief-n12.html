@@ -1,5 +1,917 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><title>Le Brief proMENTOR : N°10</title>
-<meta http-equiv="refresh" content="0; url=brief-n10.html"><link rel="canonical" href="brief-n10.html">
-<script>location.replace("brief-n10.html")</script></head>
-<body style="font-family:sans-serif;padding:40px">Ce numéro a changé d'adresse : <a href="brief-n10.html">N°10</a></body></html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Brief proMENTOR — N°12</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #48C1BC;
+      --teal-light: #e8f9f8;
+      --teal-dark: #2a8a86;
+      --black: #0D0D0D;
+      --dark: #1A1A1A;
+      --gray: #444444;
+      --gray-light: #f5f5f5;
+      --gray-mid: #e0e0e0;
+      --white: #ffffff;
+      --ia-bg: #0D0D1F;
+      --ia-card: #151525;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f0eeea;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--gray);
+      font-weight: 400;
+    }
+
+    /* PROGRESS BAR */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: var(--teal);
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* JOURNAL WRAPPER */
+    .journal {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--white);
+      box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+    }
+
+    /* MASTHEAD */
+    .masthead {
+      background: var(--black);
+      color: var(--white);
+      padding: 28px 32px 24px;
+    }
+    .masthead-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .masthead-logo span { color: var(--teal); }
+    .masthead-meta {
+      font-size: 12px;
+      color: #aaa;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .masthead-meta strong { color: var(--white); }
+    .masthead-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(72,193,188,0.15);
+      border: 1px solid rgba(72,193,188,0.3);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .masthead-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid #333;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .chip.active {
+      background: var(--teal);
+      color: var(--black);
+      border-color: var(--teal);
+      font-weight: 600;
+    }
+
+    /* CONTENT */
+    .content {
+      background: var(--white);
+      padding: 32px;
+    }
+
+    /* À LA UNE */
+    .une {
+      margin-bottom: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--gray-mid);
+    }
+    .une-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .une h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--black);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .une-sub {
+      font-size: 15px;
+      color: #888;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .alert-box {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 36px 0 22px;
+    }
+    .section-header .bar {
+      width: 4px;
+      height: 28px;
+      background: var(--teal);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .section-header .emoji { font-size: 18px; }
+    .section-header h2 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+    .section-header .pill {
+      font-size: 10px;
+      font-weight: 600;
+      background: var(--teal);
+      color: var(--black);
+      padding: 2px 8px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .section-sublabel {
+      font-size: 12px;
+      color: #999;
+      margin-top: -14px;
+      margin-bottom: 20px;
+      padding-left: 14px;
+    }
+
+    /* ARTICLE */
+    .article {
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--gray-mid);
+    }
+    .article:last-of-type { border-bottom: none; }
+    .kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .article-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .article-body {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--gray);
+      margin-bottom: 14px;
+    }
+    .insight-box {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      border-radius: 0 4px 4px 0;
+      margin-top: 14px;
+    }
+
+    /* ACCORDION */
+    .accordion-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: 1px solid var(--gray-mid);
+      color: var(--gray);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .accordion-toggle:hover { border-color: var(--teal); color: var(--teal-dark); }
+    .accordion-toggle .arrow { font-size: 10px; transition: transform 0.2s; }
+    .accordion-toggle.open .arrow { transform: rotate(180deg); }
+    .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .accordion-body.open { max-height: 800px; }
+    .accordion-inner { padding-top: 14px; }
+
+    /* QUOTE BOX */
+    .quote-box {
+      background: var(--black);
+      border-left: 3px solid var(--teal);
+      padding: 20px 22px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 16px;
+    }
+    .quote-box blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      color: var(--white);
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+    .quote-box cite {
+      font-size: 12px;
+      color: var(--teal);
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* TIPS */
+    .tip-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+    .tip-number {
+      width: 30px;
+      height: 30px;
+      background: var(--teal);
+      color: var(--black);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .tip-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 5px;
+    }
+    .tip-body {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--gray);
+    }
+
+    /* IA SECTION */
+    .ia-step {
+      background: var(--gray-light);
+      border-left: 3px solid var(--teal);
+      padding: 14px 16px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 10px;
+    }
+    .ia-step-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 5px;
+    }
+    .ia-step-body {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--gray);
+    }
+    .ia-insight-box {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      border-radius: 0 4px 4px 0;
+      margin-top: 14px;
+    }
+    .ia-astuce {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--teal-dark);
+      line-height: 1.65;
+      border-radius: 0 6px 6px 0;
+      margin-top: 16px;
+    }
+    .ia-astuce strong { display: block; margin-bottom: 4px; color: var(--teal-dark); }
+
+    /* CHECKLIST */
+    .check-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-mid);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--gray-mid);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.2s;
+    }
+    .check-box.checked { background: var(--teal); border-color: var(--teal); }
+    .tick { font-size: 12px; color: white; opacity: 0; transition: opacity 0.2s; }
+    .check-box.checked .tick { opacity: 1; }
+    .check-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 3px;
+    }
+    .check-sub {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.5;
+    }
+    .check-item.done .check-title { text-decoration: line-through; color: #aaa; }
+    .check-item.done .check-sub { opacity: 0.5; }
+
+    /* À RETENIR */
+    .retenir-box {
+      background: var(--teal);
+      padding: 24px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+    .retenir-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--black);
+      margin-bottom: 14px;
+    }
+    .retenir-list {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+    .retenir-list li {
+      font-size: 13px;
+      color: var(--black);
+      padding: 5px 0;
+      line-height: 1.55;
+    }
+    .retenir-list li::before {
+      content: "→ ";
+      font-weight: 700;
+    }
+    .retenir-key {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      border-top: 1px solid rgba(0,0,0,0.15);
+      padding-top: 14px;
+      line-height: 1.5;
+    }
+
+    /* IA SEPARATOR */
+    .ia-separator {
+      height: 3px;
+      background: var(--teal);
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--black);
+      padding: 28px 32px;
+      text-align: center;
+    }
+    .footer-bar { height: 3px; background: var(--teal); margin: -28px -32px 24px; }
+    .footer-cta {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--black);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 4px;
+      text-decoration: none;
+      margin-bottom: 14px;
+    }
+    .footer-tagline {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    .footer-legal {
+      font-size: 11px;
+      color: #444;
+    }
+
+    /* GLOSSAIRE */
+    .g {
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .g-def {
+      display: none;
+      background: var(--teal-light);
+      border: 1px solid var(--teal);
+      border-radius: 4px;
+      padding: 10px 13px;
+      font-size: 12px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      margin: 6px 0 4px;
+    }
+    .g-def.open { display: block; }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 680px) {
+      .content { padding: 22px 18px; }
+      .masthead { padding: 22px 18px 18px; }
+      .une h1 { font-size: 22px; }
+      .footer { padding: 22px 18px; }
+      .footer-bar { margin: -22px -18px 20px; }
+    }
+  </style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div class="journal">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-logo">Le Brief <span>proMENTOR</span></div>
+    <div class="masthead-meta">
+      23 novembre 2026 — <strong>N°12</strong> — GRATUIT
+    </div>
+    <div class="masthead-badge">⏱ 12 min de lecture</div>
+    <div class="masthead-chips">
+      <span class="chip active">Instagram</span>
+      <span class="chip active">Stories</span>
+      <span class="chip active">LinkedIn</span>
+      <span class="chip active">Claude</span>
+      <span class="chip active">Productivité</span>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- À LA UNE -->
+    <section class="une reveal">
+      <div class="une-label">📰 À la une</div>
+      <h1>Une faute dans ta story ? Tu as maintenant 15 minutes pour la corriger.</h1>
+      <p class="une-sub">Depuis le 18 novembre, Instagram permet de modifier une story déjà publiée, sans perdre ses vues ni ses réponses. Fini le réflexe « je supprime et je reposte ».</p>
+      <div class="alert-box">
+        <strong>L'essentiel en une phrase :</strong> une story qui vend se corrige désormais au lieu de se supprimer, à condition de la relire dans le quart d'heure qui suit sa publication.
+      </div>
+    </section>
+
+    <!-- NOUVEAUTÉS INSTAGRAM -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🆕</span>
+      <h2>Nouveautés Instagram</h2>
+    </div>
+
+    <!-- Article 1 : Modifier une story -->
+    <div class="article reveal">
+      <div class="kicker">✏️ Stories</div>
+      <div class="article-title">Modifier une story après publication : mode d'emploi</div>
+      <p class="article-body">
+        Adam Mosseri l'a annoncé le mercredi 18 novembre. Pendant 15 minutes après avoir partagé une story, tu peux changer son texte, sa musique, ses stickers et ses dessins. Les vues, les « j'aime » et les réponses déjà reçus restent attachés à la story.
+      </p>
+      <p class="article-body">
+        <strong>Comment faire :</strong> ouvre ta story, touche les trois points en bas à droite, puis « Modifier la Story ». Après 15 minutes, l'option disparaît : il faut alors supprimer et republier.
+      </p>
+      <p class="article-body">
+        Le même jour, Instagram a présenté trois autres améliorations des stories : une sélection de plusieurs photos plus simple, des fonds pour les photos de toutes tailles et de nouveaux stickers.
+      </p>
+      <p class="article-body">
+        <strong>Statut :</strong> déploiement progressif dans le monde, sans abonnement. Si l'option n'apparaît pas encore, mets l'application à jour. On avait parlé des stories qui vendent au N°06 : cette nouveauté protège précisément celles-là.
+      </p>
+      <div class="insight-box">
+        <strong>En pratique :</strong> un lien de prise de rendez-vous qui ne fonctionne pas, une date de séance erronée, un sondage mal formulé. Avant, corriger voulait dire supprimer et perdre les réponses déjà reçues. Maintenant, tu corriges sans rien perdre.
+      </div>
+    </div>
+
+    <!-- Article 2 : Publications identifiées sur la grille -->
+    <div class="article reveal">
+      <div class="kicker">🤝 Profil</div>
+      <div class="article-title">Les posts où tes clients t'identifient peuvent rejoindre ta grille</div>
+      <p class="article-body">
+        Une fonction passée inaperçue, disponible depuis le 10 septembre : quand un compte t'identifie dans une publication, tu peux l'afficher directement sur ta grille principale, sans la republier. Avant, ces contenus restaient cachés dans l'onglet des publications identifiées, que presque personne n'ouvre.
+      </p>
+      <p class="article-body">
+        <strong>Comment faire :</strong> trois chemins possibles. Depuis la notification reçue quand on t'identifie, depuis les trois points en haut de la publication, ou en restant appuyé sur la publication dans l'onglet des identifications. Choisis ensuite « Ajouter à la grille ». La publication reste celle de son auteur : rien n'est copié, et tu peux la retirer de ta grille quand tu veux sans la supprimer.
+      </p>
+      <div class="insight-box">
+        <strong>Idée concrète :</strong> la story ou le post d'un client qui raconte sa séance, son programme terminé ou son objectif atteint devient une <span class="g" onclick="toggleGloss(this)">preuve sociale</span><span class="g-def"><strong>Preuve sociale</strong> Le fait de voir que d'autres personnes ont déjà fait confiance à quelqu'un et en sont satisfaites. C'est ce qui rassure un futur client avant de se lancer.</span> visible dès ton profil. Demande-lui son accord avant de l'afficher.
+      </div>
+    </div>
+
+    <!-- Article 3 : Mise au point IA -->
+    <div class="article reveal">
+      <div class="kicker">🔎 Mise au point</div>
+      <div class="article-title">Contenu IA : Mosseri apporte une nuance</div>
+      <div class="quote-box">
+        <blockquote>« Do we rank AI content as well as we rank non-AI content? Probably not. »</blockquote>
+        <cite>— Adam Mosseri, Head of Instagram (octobre 2026)</cite>
+      </div>
+      <p class="article-body">
+        En clair : « Est-ce qu'on classe le contenu IA aussi bien que le reste ? Probablement pas. » Au N°11, on t'expliquait qu'Instagram ne réduit pas la portée d'un contenu parce qu'il a été fait avec l'IA. Dans le podcast de Colin and Samir, fin octobre, Mosseri précise que les comptes IA ne sont pas classés différemment, mais que le contenu IA ne performe probablement pas aussi bien. Il distingue le bon contenu IA de ce qu'il appelle le « slop », le contenu IA bâclé.
+      </p>
+      <div class="insight-box">
+        <strong>Ce qu'on en retient :</strong> pas de sanction automatique, mais pas de bonus non plus. Ton visage, ta voix et tes vraies séances restent ce qui fait la différence.
+      </div>
+    </div>
+
+    <!-- SIGNAL STRATÉGIQUE -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🗣️</span>
+      <h2>Signal Stratégique</h2>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">📊 Le chiffre de la semaine</div>
+      <div class="article-title">+62 % de créateurs pros sur LinkedIn en France : et si ton business y avait sa place ?</div>
+      <p class="article-body">
+        Le 4 novembre, à l'occasion de la Paris Creator Week, LinkedIn a publié ses chiffres sur les professionnels qui publient du contenu sur sa plateforme. Depuis 2024, leur nombre a progressé de 62 % en France et en Europe, contre 60 % dans le monde. 21 % se présentent comme entrepreneurs, consultants, fondateurs ou dirigeants. Et dans le monde, 83 % ont une autre activité à côté : publier sur LinkedIn n'est pas un métier à plein temps, c'est un levier au service de leur activité principale.
+      </p>
+      <p class="article-body">
+        Autre signal : parmi les secteurs qui progressent le plus dans le monde, LinkedIn cite la santé, en hausse de 76 % depuis 2024, ainsi que le sport.
+      </p>
+      <p class="article-body">
+        Attention, LinkedIn n'est pas fait pour tout le monde. Il devient pertinent si tes clients sont des cadres, des dirigeants, des indépendants ou des entreprises : préparation mentale en entreprise, bien-être au travail, accompagnement de dirigeants, nutrition pour salariés, formation. C'est le terrain du <span class="g" onclick="toggleGloss(this)">B2B</span><span class="g-def"><strong>B2B</strong> De l'anglais « business to business » : tu vends à des professionnels ou à des entreprises, et non à des particuliers.</span>. Si tu accompagnes surtout des particuliers sur leur forme ou leur poids, Instagram reste ta priorité.
+      </p>
+      <p class="article-body">
+        Bonne nouvelle pour ceux qui s'y mettent : depuis le 3 novembre, LinkedIn déploie un tableau qui compare tous tes posts au même endroit, avec les <span class="g" onclick="toggleGloss(this)">impressions</span><span class="g-def"><strong>Impressions</strong> Le nombre de fois où ton post a été affiché à l'écran, même si la personne ne s'est pas arrêtée dessus.</span>, le nombre de personnes touchées, le temps de visionnage des vidéos, les abonnés gagnés, les commentaires et les enregistrements. Il arrive d'abord sur ordinateur, puis sur mobile. On avait présenté le tableau de bord créateur au N°10 : c'est son prolongement.
+      </p>
+      <div class="insight-box">
+        <strong>Ce que ça change pour toi :</strong> si une partie de ta clientèle est professionnelle, LinkedIn n'est plus un réseau de CV. C'est un canal où des entrepreneurs comme toi trouvent leurs clients. Pour démarrer, un post par semaine, tiré de ton meilleur contenu Instagram et réécrit pour un public pro, suffit.
+      </div>
+    </div>
+
+    <!-- OUTILS -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🛠️</span>
+      <h2>Outils</h2>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">✅ Productivité</div>
+      <div class="article-title">Todoist transforme tes notes en liste de tâches</div>
+      <p class="article-body">
+        J'utilise Todoist au quotidien, et deux fonctions récentes changent la façon de remplir sa liste. La première s'appelle « Extract tasks » (extraire des tâches). Tu colles un texte, ou tu déposes une photo, un PDF ou une capture d'écran, et Todoist repère les actions à faire, avec les dates et les priorités. Tu valides un aperçu avant que quoi que ce soit n'arrive dans ta liste.
+      </p>
+      <p class="article-body">
+        <strong>Statut :</strong> fonction expérimentale, réservée aux offres payantes Pro et Business. Pour l'activer : Paramètres, puis activer les fonctionnalités expérimentales. Ensuite, ouvre l'ajout rapide, touche le bouton « + » et choisis « Extract tasks… ». Disponible sur le web, l'ordinateur, iPhone et Android.
+      </p>
+      <p class="article-body">
+        La seconde s'appelle Ramble : tu dictes tes tâches à voix haute, entre deux séances ou en voiture, et Todoist les range avec la date, la priorité ou le projet que tu as mentionnés.
+      </p>
+      <div class="insight-box">
+        <strong>Dans ton business :</strong> à la fin d'un appel découverte ou d'une réunion de travail, tu déposes tes notes et tes relances sont prêtes en dix secondes. Une règle : retire les informations de santé ou personnelles de tes clients avant de déposer quoi que ce soit dans un outil en ligne.
+      </div>
+    </div>
+
+    <!-- INTELLIGENCE ARTIFICIELLE -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🤖</span>
+      <h2>Intelligence Artificielle</h2>
+      <span class="pill">NOUVEAU</span>
+    </div>
+    <p class="section-sublabel">Épisode 12 : Claude Fable 5.2 arrive, et ChatGPT t'ouvre une fiche entreprise</p>
+
+    <!-- IA 1 : Claude Fable 5.2 -->
+    <div class="article reveal">
+      <div class="kicker">✨ Claude</div>
+      <div class="article-title">Claude Fable 5.2 : le plus puissant, mais pas pour tout</div>
+      <p class="article-body">
+        Le 9 novembre, Anthropic a lancé Claude Fable 5.2, la nouvelle version de son modèle le plus puissant accessible au grand public. Il est fait pour les tâches longues et complexes.
+      </p>
+      <p class="article-body">
+        <strong>Statut :</strong> disponible sur toutes les formules payantes (Pro, Max, Team, Enterprise), jamais en version gratuite. Sur la formule Pro, l'offre de lancement s'est terminée le 17 novembre : chaque demande envoyée à Fable consomme désormais des <span class="g" onclick="toggleGloss(this)">crédits d'usage</span><span class="g-def"><strong>Crédits d'usage</strong> Une réserve de consommation payée en plus de ton abonnement, utilisée quand tu sollicites un modèle qui n'est pas inclus dans ta formule.</span>. Sur Max, Fable est inclus jusqu'à la moitié de ta limite d'utilisation de la semaine.
+      </p>
+      <button class="accordion-toggle" onclick="toggleAccordionIA(this)">
+        <span class="arrow">▼</span> Quel modèle choisir pour quelle tâche ?
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <p class="article-body">On t'avait donné la règle au Hors-série N°1, les versions ont changé depuis. <strong>Haiku 5.5</strong> pour les petites tâches rapides : corriger, reformuler, répondre à un commentaire. <strong>Sonnet 5.5</strong> pour le quotidien : posts, e-mails, légendes, mise en forme de tes notes. <strong>Opus 5.5</strong> pour les sujets de fond : construire une offre, préparer un lancement, structurer une formation. <strong>Fable 5.2</strong> seulement quand Opus ne suffit pas, sur un travail très long.</p>
+          <p class="article-body">Pour changer de modèle : clique sur son nom, sous la zone où tu écris ton message.</p>
+        </div>
+      </div>
+      <div class="ia-insight-box">
+        <strong>Le bon choix :</strong> pour un post Instagram ou un e-mail de relance, Fable ne fera pas mieux que Sonnet. Garde la puissance pour les gros chantiers, et tes limites dureront plus longtemps.
+      </div>
+    </div>
+
+    <!-- IA 2 : ChatGPT Business Hub -->
+    <div class="article reveal">
+      <div class="kicker">🏢 Autre IA à suivre</div>
+      <div class="article-title">ChatGPT Business Hub : ton entreprise a maintenant une fiche dans ChatGPT</div>
+      <p class="article-body">
+        Le 10 novembre, OpenAI a lancé en bêta Business Hub, un espace où le propriétaire d'une entreprise peut « revendiquer » sa fiche dans ChatGPT, c'est-à-dire prouver qu'il la dirige. Une fois vérifié, tu peux mettre à jour les informations clés de ton activité et consulter des statistiques : le nombre de mentions de ton entreprise, les clics vers ton site et les thèmes des conversations qui te citent.
+      </p>
+      <p class="article-body">
+        <strong>Statut :</strong> ouvert aux entreprises éligibles dans les pays où ChatGPT est disponible, donc en France. OpenAI ne précise pas encore quels types d'entreprises sont éligibles. Les statistiques n'apparaissent qu'au-delà d'un certain volume de conversations. Les agents d'entreprise, qui répondent aux clients à ta place, sont réservés aux États-Unis.
+      </p>
+      <div class="ia-insight-box">
+        <strong>Pourquoi c'est important :</strong> au N°10, on parlait du <span class="g" onclick="toggleGloss(this)">GEO</span><span class="g-def"><strong>GEO</strong> De l'anglais « Generative Engine Optimization » : l'art d'être bien présenté et recommandé dans les réponses des IA comme ChatGPT ou Claude, comme on cherche à être bien placé sur Google.</span>, le fait d'être recommandé par les IA. Pour la première fois, tu peux corriger toi-même ce que ChatGPT dit de ton activité.
+      </div>
+    </div>
+
+    <!-- IA 3 : Passage à l'action -->
+    <div class="article reveal">
+      <div class="kicker">🎯 Passage à l'action</div>
+      <div class="article-title">Vérifie ce que les IA disent de toi, puis revendique ta fiche</div>
+      <p class="article-body">Environ 20 minutes, sur ordinateur. Prérequis : un compte ChatGPT, gratuit ou payant, et si possible un site ou une page professionnelle à ton nom.</p>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 1 : Fais le test</div>
+        <div class="ia-step-body">Dans ChatGPT puis dans Claude, écris : « Que sais-tu de [ton nom ou le nom de ton activité], [ta ville ou en ligne] ? Que propose cette personne et à qui ? » Note ce qui est juste, ce qui est faux et ce qui manque.</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 2 : Ouvre Business Hub</div>
+        <div class="ia-step-body">Sur chatgpt.com, depuis un navigateur, ouvre la barre latérale et clique sur « Business Hub ». Cherche ton entreprise par son nom.</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 3 : Revendique et vérifie</div>
+        <div class="ia-step-body">Si ta fiche existe, lance la revendication et suis les étapes de vérification demandées par OpenAI. Si elle n'existe pas, ChatGPT ne te connaît pas encore assez : reprends les conseils du N°10 sur ton site et tes profils publics, puis refais le test dans un mois.</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 4 : Corrige tes informations</div>
+        <div class="ia-step-body">Une fois vérifié, écris une description simple : ce que tu fais, pour qui, où (en ligne ou dans ta ville), et le lien vers ton site. Corrige en priorité les erreurs relevées à l'étape 1.</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 5 : Programme un contrôle</div>
+        <div class="ia-step-body">Ajoute un rappel dans un mois pour refaire le test de l'étape 1 et regarder si des statistiques sont apparues.</div>
+      </div>
+      <div class="ia-astuce">
+        <strong>À savoir :</strong> Business Hub est en bêta et OpenAI n'a pas encore listé les entreprises éligibles. Si la revendication t'est refusée, ce n'est pas un échec : le test de l'étape 1 reste utile pour savoir ce que les IA disent de toi.
+      </div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🧠</span>
+      <h2>Tips &amp; Bonnes Pratiques</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="tip-item">
+        <div class="tip-number">1</div>
+        <div class="tip-content">
+          <div class="tip-title">Relis ta story juste après l'avoir publiée</div>
+          <div class="tip-body">Prends l'habitude de la regarder une fois en entier, dans la minute qui suit. Tu as 15 minutes pour corriger : passé ce délai, c'est trop tard.</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">2</div>
+        <div class="tip-content">
+          <div class="tip-title">Teste tes liens avant tout le monde</div>
+          <div class="tip-body">Touche toi-même le sticker lien de ta story dès sa publication. S'il mène à une page d'erreur, tu le remplaces sans perdre les vues déjà faites.</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">3</div>
+        <div class="tip-content">
+          <div class="tip-title">Demande à tes clients de t'identifier</div>
+          <div class="tip-body">Quand un client partage sa séance ou son résultat, invite-le à identifier ton compte. Tu pourras ensuite afficher sa publication sur ta grille, avec son accord.</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">4</div>
+        <div class="tip-content">
+          <div class="tip-title">Sur LinkedIn, parle au décideur</div>
+          <div class="tip-body">Si tu vends à des entreprises, adresse-toi à la personne qui décide : le dirigeant, le responsable des ressources humaines. Parle de leurs enjeux (fatigue des équipes, absentéisme, motivation) plutôt que de ta méthode.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINDSET -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🧭</span>
+      <h2>Mindset d'entrepreneur</h2>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">💡 Ce que font les grands entrepreneurs</div>
+      <div class="article-title">La « Think Week » de Bill Gates, version demi-journée</div>
+      <p class="article-body">
+        Depuis les années 1980, Bill Gates s'isole deux fois par an pendant une semaine pour lire et réfléchir, loin des interruptions du quotidien. Pendant ces « Think Weeks », il lisait des dizaines de documents rédigés par ses équipes et en tirait les grandes orientations de Microsoft.
+      </p>
+      <p class="article-body">
+        Tu n'as pas besoin d'une semaine dans une cabane. Le principe tient en une phrase : sortir régulièrement de l'urgence pour regarder ton business de haut. Une demi-journée par mois, sans téléphone ni messagerie, suffit pour décider au lieu de subir.
+      </p>
+      <div class="insight-box">
+        <strong>À appliquer cette semaine :</strong> bloque une demi-journée en décembre. Relis tes retours clients de l'année, repère tes trois contenus qui t'ont amené le plus de demandes, et choisis trois priorités pour 2027. Pas une de plus.
+      </div>
+    </div>
+
+    <!-- À TESTER CETTE SEMAINE -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🚀</span>
+      <h2>À tester cette semaine</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Teste la modification de story</div>
+          <div class="check-sub">Publie une story, touche les trois points en bas à droite puis « Modifier la Story », et change un mot. Environ 2 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Ajoute un post de client à ta grille</div>
+          <div class="check-sub">Sur ton profil, ouvre l'onglet des publications identifiées, reste appuyé sur un post et choisis « Ajouter à la grille », après accord du client. Environ 5 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Tu vends aussi à des pros ? Ouvre ton tableau LinkedIn</div>
+          <div class="check-sub">Sur ordinateur, ouvre tes statistiques de contenu, clique sur les impressions puis sur la liste de tes posts récents. Repère ton post le plus enregistré. Environ 10 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Dicte tes tâches de la semaine dans Todoist</div>
+          <div class="check-sub">Lance Ramble depuis l'ajout rapide et énonce tes tâches à voix haute. En offre payante, teste aussi « Extract tasks… » sur tes dernières notes, sans données clients. Environ 5 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Demande aux IA ce qu'elles savent de toi</div>
+          <div class="check-sub">Pose la question de l'étape 1 dans ChatGPT et Claude, puis ouvre Business Hub dans la barre latérale de ChatGPT pour chercher ta fiche. Environ 20 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Bloque ta demi-journée de recul</div>
+          <div class="check-sub">Ouvre ton agenda, choisis une demi-journée en décembre et intitule-la « Réflexion 2027 ». Coupe les notifications ce jour-là. Environ 2 min.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- À RETENIR -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🎯</span>
+      <h2>À retenir</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="retenir-box">
+        <h3>📌 Les signaux de la semaine</h3>
+        <ul class="retenir-list">
+          <li>Une story se corrige pendant 15 minutes, sans perdre ses vues ni ses réponses.</li>
+          <li>Les posts où tes clients t'identifient peuvent devenir une preuve sociale sur ta grille.</li>
+          <li>Les créateurs pros sur LinkedIn ont progressé de 62 % en France : un canal à ne pas négliger si tu vends à des professionnels.</li>
+          <li>Claude Fable 5.2 est réservé aux gros chantiers, et ChatGPT te laisse revendiquer ta fiche entreprise.</li>
+        </ul>
+        <div class="retenir-key">Corriger vite, montrer tes vrais résultats, être au bon endroit pour les bons clients : la visibilité se gagne sur les détails.</div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bar"></div>
+    <a href="https://www.skool.com/promentor-labs-6308?c=7c189ec6612642d99818b7c14a3d04b9" class="footer-cta" target="_blank">💬 Une question ? Pose-la dans la communauté</a>
+    <p class="footer-tagline">Le Brief proMENTOR — La veille qui fait gagner du temps aux coachs.</p>
+    <p class="footer-legal">© 2026 proMENTOR / FitCinetik — Michael Boulle — Diffusion gratuite</p>
+  </footer>
+
+</div><!-- /journal -->
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const scrollHeight = doc.scrollHeight - doc.clientHeight;
+    const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Accordéon Instagram
+  function toggleAccordion(btn) {
+    btn.classList.toggle('open');
+    btn.nextElementSibling.classList.toggle('open');
+  }
+
+  // Accordéon IA
+  function toggleAccordionIA(btn) {
+    btn.classList.toggle('open');
+    btn.nextElementSibling.classList.toggle('open');
+  }
+
+  // Checklist
+  function toggleCheck(item) {
+    item.querySelector('.check-box').classList.toggle('checked');
+    item.classList.toggle('done');
+  }
+
+  // Glossaire
+  function toggleGloss(el) {
+    const def = el.nextElementSibling;
+    const isOpen = def.classList.contains('open');
+    document.querySelectorAll('.g-def.open').forEach(d => {
+      d.classList.remove('open');
+      d.previousElementSibling.classList.remove('active');
+    });
+    if (!isOpen) { def.classList.add('open'); el.classList.add('active'); }
+  }
+</script>
+</body>
+</html>
