@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Brief proMENTOR — N°13</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #48C1BC;
+      --teal-light: #e8f9f8;
+      --teal-dark: #2a8a86;
+      --black: #0D0D0D;
+      --dark: #1A1A1A;
+      --gray: #444444;
+      --gray-light: #f5f5f5;
+      --gray-mid: #e0e0e0;
+      --white: #ffffff;
+      --ia-bg: #0D0D1F;
+      --ia-card: #151525;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f0eeea;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--gray);
+      font-weight: 400;
+    }
+
+    /* PROGRESS BAR */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: var(--teal);
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* JOURNAL WRAPPER */
+    .journal {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--white);
+      box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+    }
+
+    /* MASTHEAD */
+    .masthead {
+      background: var(--black);
+      color: var(--white);
+      padding: 28px 32px 24px;
+    }
+    .masthead-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .masthead-logo span { color: var(--teal); }
+    .masthead-meta {
+      font-size: 12px;
+      color: #aaa;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .masthead-meta strong { color: var(--white); }
+    .masthead-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(72,193,188,0.15);
+      border: 1px solid rgba(72,193,188,0.3);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .masthead-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid #333;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .chip.active {
+      background: var(--teal);
+      color: var(--black);
+      border-color: var(--teal);
+      font-weight: 600;
+    }
+
+    /* CONTENT */
+    .content {
+      background: var(--white);
+      padding: 32px;
+    }
+
+    /* À LA UNE */
+    .une {
+      margin-bottom: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--gray-mid);
+    }
+    .une-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .une h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--black);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .une-sub {
+      font-size: 15px;
+      color: #888;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .alert-box {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 36px 0 22px;
+    }
+    .section-header .bar {
+      width: 4px;
+      height: 28px;
+      background: var(--teal);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .section-header .emoji { font-size: 18px; }
+    .section-header h2 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+    .section-header .pill {
+      font-size: 10px;
+      font-weight: 600;
+      background: var(--teal);
+      color: var(--black);
+      padding: 2px 8px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .section-sublabel {
+      font-size: 12px;
+      color: #999;
+      margin-top: -14px;
+      margin-bottom: 20px;
+      padding-left: 14px;
+    }
+
+    /* ARTICLE */
+    .article {
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--gray-mid);
+    }
+    .article:last-of-type { border-bottom: none; }
+    .kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .article-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .article-body {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--gray);
+      margin-bottom: 14px;
+    }
+    .insight-box {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      border-radius: 0 4px 4px 0;
+      margin-top: 14px;
+    }
+
+    /* ACCORDION */
+    .accordion-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: 1px solid var(--gray-mid);
+      color: var(--gray);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .accordion-toggle:hover { border-color: var(--teal); color: var(--teal-dark); }
+    .accordion-toggle .arrow { font-size: 10px; transition: transform 0.2s; }
+    .accordion-toggle.open .arrow { transform: rotate(180deg); }
+    .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .accordion-body.open { max-height: 800px; }
+    .accordion-inner { padding-top: 14px; }
+
+    /* QUOTE BOX */
+    .quote-box {
+      background: var(--black);
+      border-left: 3px solid var(--teal);
+      padding: 20px 22px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 16px;
+    }
+    .quote-box blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      color: var(--white);
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+    .quote-box cite {
+      font-size: 12px;
+      color: var(--teal);
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* TIPS */
+    .tip-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+    .tip-number {
+      width: 30px;
+      height: 30px;
+      background: var(--teal);
+      color: var(--black);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .tip-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 5px;
+    }
+    .tip-body {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--gray);
+    }
+
+    /* IA SECTION */
+    .ia-step {
+      background: var(--gray-light);
+      border-left: 3px solid var(--teal);
+      padding: 14px 16px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 10px;
+    }
+    .ia-step-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 5px;
+    }
+    .ia-step-body {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--gray);
+    }
+    .ia-insight-box {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      border-radius: 0 4px 4px 0;
+      margin-top: 14px;
+    }
+    .ia-astuce {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--teal-dark);
+      line-height: 1.65;
+      border-radius: 0 6px 6px 0;
+      margin-top: 16px;
+    }
+    .ia-astuce strong { display: block; margin-bottom: 4px; color: var(--teal-dark); }
+
+    /* CHECKLIST */
+    .check-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-mid);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--gray-mid);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.2s;
+    }
+    .check-box.checked { background: var(--teal); border-color: var(--teal); }
+    .tick { font-size: 12px; color: white; opacity: 0; transition: opacity 0.2s; }
+    .check-box.checked .tick { opacity: 1; }
+    .check-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 3px;
+    }
+    .check-sub {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.5;
+    }
+    .check-item.done .check-title { text-decoration: line-through; color: #aaa; }
+    .check-item.done .check-sub { opacity: 0.5; }
+
+    /* À RETENIR */
+    .retenir-box {
+      background: var(--teal);
+      padding: 24px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+    .retenir-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--black);
+      margin-bottom: 14px;
+    }
+    .retenir-list {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+    .retenir-list li {
+      font-size: 13px;
+      color: var(--black);
+      padding: 5px 0;
+      line-height: 1.55;
+    }
+    .retenir-list li::before {
+      content: "→ ";
+      font-weight: 700;
+    }
+    .retenir-key {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      border-top: 1px solid rgba(0,0,0,0.15);
+      padding-top: 14px;
+      line-height: 1.5;
+    }
+
+    /* IA SEPARATOR */
+    .ia-separator {
+      height: 3px;
+      background: var(--teal);
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--black);
+      padding: 28px 32px;
+      text-align: center;
+    }
+    .footer-bar { height: 3px; background: var(--teal); margin: -28px -32px 24px; }
+    .footer-cta {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--black);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 4px;
+      text-decoration: none;
+      margin-bottom: 14px;
+    }
+    .footer-tagline {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    .footer-legal {
+      font-size: 11px;
+      color: #444;
+    }
+
+    /* GLOSSAIRE */
+    .g {
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .g-def {
+      display: none;
+      background: var(--teal-light);
+      border: 1px solid var(--teal);
+      border-radius: 4px;
+      padding: 10px 13px;
+      font-size: 12px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      margin: 6px 0 4px;
+    }
+    .g-def.open { display: block; }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 680px) {
+      .content { padding: 22px 18px; }
+      .masthead { padding: 22px 18px 18px; }
+      .une h1 { font-size: 22px; }
+      .footer { padding: 22px 18px; }
+      .footer-bar { margin: -22px -18px 20px; }
+    }
+  </style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div class="journal">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-logo">Le Brief <span>proMENTOR</span></div>
+    <div class="masthead-meta">
+      7 décembre 2026 — <strong>N°13</strong> — GRATUIT
+    </div>
+    <div class="masthead-badge">⏱ 12 min de lecture</div>
+    <div class="masthead-chips">
+      <span class="chip active">Instagram</span>
+      <span class="chip active">Contenu IA</span>
+      <span class="chip active">ChatGPT Dots</span>
+      <span class="chip active">Claude</span>
+      <span class="chip active">Notion</span>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- À LA UNE -->
+    <section class="une reveal">
+      <div class="une-label">📰 À la une</div>
+      <h1>Visuel IA sans étiquette : Instagram arrête de te recommander.</h1>
+      <p class="une-sub">Depuis le 2 décembre, un contenu IA réaliste publié sans étiquette n'est plus montré aux personnes qui ne te suivent pas. Et si ça se répète, c'est tout ton profil qui sort des recommandations.</p>
+      <div class="alert-box">
+        <strong>L'essentiel en une phrase :</strong> si on peut confondre ton visuel avec une vraie photo, une vraie vidéo ou une vraie voix, il lui faut l'étiquette IA, sinon tu perds ta visibilité auprès des nouveaux publics.
+      </div>
+    </section>
+
+    <!-- NOUVEAUTÉS INSTAGRAM -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🆕</span>
+      <h2>Nouveautés Instagram</h2>
+    </div>
+
+    <!-- Article 1 : La règle en détail -->
+    <div class="article reveal">
+      <div class="kicker">🏷️ Contenu IA</div>
+      <div class="article-title">La nouvelle règle, point par point</div>
+      <p class="article-body">
+        On en parlait au N°12 : Adam Mosseri reconnaissait que le contenu IA performe probablement moins bien. Cette fois, ce n'est plus une tendance, c'est une règle. Le mercredi 2 décembre, Instagram a élargi l'étiquetage obligatoire aux <span class="g" onclick="toggleGloss(this)">images photoréalistes</span><span class="g-def"><strong>Photoréaliste</strong> Se dit d'une image qui ressemble à s'y méprendre à une vraie photo, au point qu'on ne voit pas qu'elle a été fabriquée ou modifiée.</span> générées ou retouchées par IA. Jusqu'ici, seules les vidéos et les voix étaient concernées.
+      </p>
+      <p class="article-body">
+        <strong>La sanction :</strong> un contenu IA réaliste sans étiquette reste visible pour tes abonnés, mais il n'est plus recommandé dans les Reels ni dans Explorer. Si tu en publies régulièrement, ton profil entier peut devenir non recommandable, y compris tes publications faites sans IA. À l'inverse, un contenu correctement étiqueté n'est jamais pénalisé.
+      </p>
+      <p class="article-body">
+        <strong>Statut :</strong> en vigueur depuis le 2 décembre, sans période de transition. Meta n'a pas publié de liste de pays : la règle est présentée comme mondiale, rien n'indique que la France soit exclue. Le même changement commence aussi sur Facebook.
+      </p>
+      <button class="accordion-toggle" onclick="toggleAccordion(this)">
+        <span class="arrow">▼</span> Ce qui est concerné, ce qui ne l'est pas, et quoi faire
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <p class="article-body"><strong>À étiqueter :</strong> une photo générée par IA, un fond remplacé, un objet ou une personne ajoutés ou effacés, un avatar ou un clone vidéo de toi, une voix synthétique. Bref, tout ce qui pourrait passer pour une scène réelle.</p>
+          <p class="article-body"><strong>Pas besoin d'étiquette :</strong> les retouches mineures (lumière, recadrage, contraste), les dessins, les illustrations clairement stylisées et les visuels de type cartoon. Un carrousel de texte fait avec Canva ou Claude Design n'est pas concerné.</p>
+          <p class="article-body"><strong>Comment Instagram repère l'IA :</strong> par ta déclaration, mais aussi grâce aux <span class="g" onclick="toggleGloss(this)">métadonnées</span><span class="g-def"><strong>Métadonnées</strong> Des informations invisibles enregistrées dans un fichier (date, appareil, logiciel utilisé). Beaucoup d'outils d'IA y inscrivent qu'ils ont fabriqué l'image.</span> que de nombreux outils d'IA ajoutent à leurs fichiers. Quand l'application Edits détecte ces signaux, elle te prévient avant la publication.</p>
+          <p class="article-body"><strong>Comment ajouter l'étiquette :</strong> au moment de publier, ouvre les paramètres avancés de la publication et active l'option d'étiquette IA. Son intitulé peut varier selon la version de ton application.</p>
+          <p class="article-body"><strong>Si tu reçois un avertissement :</strong> Instagram te prévient quand un contenu ou ton profil n'est plus recommandable. Tu peux ajouter l'étiquette, ou demander un réexamen si tu penses que c'est une erreur. Selon Instagram, la plupart des demandes reçoivent une réponse sous 3 jours, et le statut d'un profil peut mettre jusqu'à 24 heures à se mettre à jour.</p>
+        </div>
+      </div>
+      <div class="insight-box">
+        <strong>En pratique :</strong> la photo de toi « en salle » générée par IA, le décor de studio ajouté derrière toi, la séance « avant / après » retouchée. Ce sont exactement les visuels à étiqueter, ou mieux, à remplacer par de vraies images.
+      </div>
+    </div>
+
+    <!-- Article 2 : Label Capture -->
+    <div class="article reveal">
+      <div class="kicker">📸 Authenticité</div>
+      <div class="article-title">Le label « Capture » : la preuve que c'est toi, en vrai</div>
+      <p class="article-body">
+        Le même jour, Instagram a lancé un label inverse, qui confirme qu'une photo ou une vidéo a été prise avec un vrai appareil. Pour l'instant, il ne concerne que ce qui est filmé directement avec la caméra de l'application Instagram. D'autres appareils et applications suivront.
+      </p>
+      <p class="article-body">
+        <strong>À savoir :</strong> tu ne peux pas activer ce label toi-même, et il ne change pas ta portée. L'absence du label ne veut pas dire qu'un contenu a été fait avec l'IA.
+      </p>
+      <div class="insight-box">
+        <strong>Pour toi, concrètement :</strong> les stories des coulisses de tes séances, filmées directement dans Instagram, portent la marque du réel. Dans un fil de plus en plus rempli d'images fabriquées, c'est un signal de confiance gratuit.
+      </div>
+    </div>
+
+    <!-- SIGNAL STRATÉGIQUE -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🗣️</span>
+      <h2>Signal Stratégique</h2>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">📜 La règle de la semaine</div>
+      <div class="article-title">Le critère qui décide de tout tient en une phrase</div>
+      <div class="quote-box">
+        <blockquote>« If someone could reasonably mistake AI-generated content for a real photo, video, or audio recording, it needs a label. »</blockquote>
+        <cite>— Instagram, annonce aux créateurs (2 décembre 2026)</cite>
+      </div>
+      <p class="article-body">
+        En clair : si quelqu'un peut raisonnablement confondre un contenu généré par IA avec une vraie photo, une vraie vidéo ou un vrai enregistrement audio, il doit porter une étiquette.
+      </p>
+      <p class="article-body">
+        Instagram ne punit pas l'outil, il punit le fait de tromper. Écrire, structurer ou illustrer avec l'IA reste possible. Faire passer une image fabriquée pour une scène réelle coûte désormais cher.
+      </p>
+      <div class="insight-box">
+        <strong>Ce que ça change pour toi :</strong> dans l'accompagnement, ton public achète une personne. Ta vraie salle, tes vraies séances, ton vrai visage valent plus que n'importe quelle image parfaite. Cette règle donne un avantage net à ceux qui montrent le réel.
+      </div>
+    </div>
+
+    <!-- OUTILS -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🛠️</span>
+      <h2>Outils</h2>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">🎙️ Notion</div>
+      <div class="article-title">Notion Notetaker : tes appels transcrits et résumés automatiquement</div>
+      <p class="article-body">
+        Le 1er décembre, Notion a lancé son Notetaker, un preneur de notes intégré. Il fait la <span class="g" onclick="toggleGloss(this)">transcription</span><span class="g-def"><strong>Transcription</strong> La mise par écrit, mot à mot, de ce qui a été dit pendant un appel ou un enregistrement audio.</span> de tes appels, puis rédige un résumé avec la liste des actions à mener. Il fonctionne avec tous les outils de visio et peut se lancer tout seul grâce à ton agenda.
+      </p>
+      <p class="article-body">
+        <strong>Statut :</strong> disponible avec les formules Business et Enterprise de Notion, avec un essai gratuit proposé. Les formules Gratuite et Plus ne sont pas éligibles. Le français fait partie des langues prises en charge. Pour le lancer depuis l'application sur ordinateur : tape <strong>/notes</strong> dans une page, ou ouvre l'onglet Notes de réunion de la barre latérale, puis « Démarrer la transcription ».
+      </p>
+      <div class="insight-box">
+        <strong>Dans ton business :</strong> ton appel découverte se termine, et tu as déjà le résumé des besoins du prospect et ta liste de relances. Règle non négociable : demande l'accord de ton interlocuteur avant de lancer la transcription. Notion considère que cliquer sur « Démarrer » vaut confirmation de cet accord.
+      </div>
+    </div>
+
+    <!-- INTELLIGENCE ARTIFICIELLE -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🤖</span>
+      <h2>Intelligence Artificielle</h2>
+      <span class="pill">NOUVEAU</span>
+    </div>
+    <p class="section-sublabel">Épisode 13 : les Dots de ChatGPT arrivent en France, Claude Design s'installe dans Claude</p>
+
+    <!-- IA 1 : ChatGPT Dots -->
+    <div class="article reveal">
+      <div class="kicker">🟢 ChatGPT</div>
+      <div class="article-title">ChatGPT Dots : un assistant qui travaille même quand tu n'es pas là</div>
+      <p class="article-body">
+        Depuis le 2 décembre, les Dots de ChatGPT sont ouverts aux abonnés Plus et Pro en France et dans toute l'Europe. Je l'ai testé cette semaine : on ne pose plus une question à une IA, on confie une mission à un assistant.
+      </p>
+      <p class="article-body">
+        Un dot est un <span class="g" onclick="toggleGloss(this)">agent IA</span><span class="g-def"><strong>Agent IA</strong> Une IA qui ne se contente pas de répondre : elle enchaîne des actions toute seule (chercher, comparer, préparer un document) pour atteindre l'objectif que tu lui as donné.</span> qui dispose de son propre ordinateur et de son propre navigateur dans le cloud. Il apprend tes priorités, te prévient quand il repère un problème et avance en ton absence. Tu lui écris ou tu l'appelles depuis ChatGPT.
+      </p>
+      <p class="article-body">
+        <strong>Statut :</strong> disponible en France pour ChatGPT Plus et Pro, personnes majeures uniquement. Pas d'accès en version gratuite ni avec l'offre Go. Le premier dot est inclus dans l'abonnement, et tes échanges avec lui ne comptent pas dans tes limites d'utilisation de ChatGPT. Son travail quotidien est plafonné, et le déploiement se fait par étapes.
+      </p>
+      <button class="accordion-toggle" onclick="toggleAccordionIA(this)">
+        <span class="arrow">▼</span> 4 cas concrets pour ton business
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <p class="article-body"><strong>1. Ton brief du matin.</strong> Demande-lui de te préparer chaque matin un point sur ta journée : tes rendez-vous, les conflits d'horaires repérés dans ton agenda, les relances à faire.</p>
+          <p class="article-body"><strong>2. Le suivi de tes prospects.</strong> Donne-lui la liste des personnes qui t'ont demandé des infos. Il te rappelle qui relancer et quand, et prépare un brouillon de message. C'est toi qui envoies.</p>
+          <p class="article-body"><strong>3. Ta veille de niche.</strong> Confie-lui un sujet (nutrition sportive, préparation mentale, reprise après grossesse) : il surveille les nouveautés et te livre une synthèse chaque semaine. Une excellente source d'idées de contenus.</p>
+          <p class="article-body"><strong>4. Le recyclage de tes contenus.</strong> À partir de la transcription d'un live ou d'un podcast, il prépare des idées d'extraits, des notes et des brouillons de posts. Tu relis et tu ajustes avec ta voix.</p>
+          <p class="article-body"><strong>Ce qu'il ne fait pas :</strong> il ne transfère pas d'argent, ne change pas tes mots de passe, et un achat demande toujours ton accord. Les fonctions e-mail et réunions sont encore en développement.</p>
+        </div>
+      </div>
+      <div class="ia-insight-box">
+        <strong>Le vrai changement :</strong> jusqu'ici, l'IA attendait tes questions. Le dot prend l'initiative. Mais il peut se tromper : commence par une mission sans risque, relis ce qu'il a fait dans l'écran Activité, et ne lui confie jamais de données de santé de tes clients.
+      </div>
+    </div>
+
+    <!-- IA 2 : Claude -->
+    <div class="article reveal">
+      <div class="kicker">✨ Claude</div>
+      <div class="article-title">Claude Design s'installe dans Claude, et Claude arrive au poignet</div>
+      <p class="article-body">
+        Au N°10, on t'annonçait l'ouverture de Claude Design à tous. Depuis le 1er décembre, il est directement intégré à Claude : plus besoin d'aller sur un site à part. L'ancienne adresse, claude.ai/design, ferme le 14 décembre.
+      </p>
+      <p class="article-body">
+        <strong>Bon à savoir :</strong> tes limites d'utilisation sont communes à la conversation, à Cowork, à Claude Design et à Claude Code. Pour tes posts et tes e-mails, garde un modèle du quotidien comme Sonnet 5.5 (Sonnet 4.6 quitte la liste des modèles le 8 décembre).
+      </p>
+      <p class="article-body">
+        <strong>En bref :</strong> depuis le 1er décembre, Claude existe aussi sur Apple Watch, pour toutes les formules, gratuite comprise (watchOS 26 minimum). Idéal pour dicter une idée de contenu entre deux séances.
+      </p>
+      <div class="ia-insight-box">
+        <strong>À faire avant le 14 décembre :</strong> ouvre Claude, vérifie que tes projets Claude Design sont bien visibles, et exporte en PDF ou en PowerPoint ceux auxquels tu tiens. Mieux vaut cinq minutes de précaution qu'un visuel perdu.
+      </div>
+    </div>
+
+    <!-- IA 3 : Passage à l'action -->
+    <div class="article reveal">
+      <div class="kicker">🎯 Passage à l'action</div>
+      <div class="article-title">Ton carrousel « Mon année 2026 » avec Claude Design</div>
+      <p class="article-body">Environ 30 minutes, sur ordinateur. Prérequis : un compte Claude et tes chiffres de l'année. Le bilan d'année est une tendance forte de décembre, et un visuel graphique ne demande aucune étiquette IA.</p>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 1 : Rassemble tes vrais chiffres</div>
+        <div class="ia-step-body">Note 5 à 8 éléments de ton année : personnes accompagnées, séances données, question la plus posée, contenu le plus partagé, victoire d'un client (avec son accord). Uniquement des chiffres vrais.</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 2 : Ouvre Claude Design</div>
+        <div class="ia-step-body">Dans Claude, ouvre Design depuis la barre latérale. Si tu as déjà importé ta charte (couleurs, polices), sélectionne-la. Sinon, donne tes deux couleurs principales et ta police dans ta demande.</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 3 : Fais ta demande</div>
+        <div class="ia-step-body">Écris : « Crée un carrousel Instagram de 8 slides au format portrait, titré "Mon année 2026". Slide 1 : une accroche forte. Une slide par chiffre ci-dessous, un chiffre en grand et une phrase courte. Dernière slide : une question pour mes abonnés. Mes chiffres : [colle ta liste]. »</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 4 : Ajuste et exporte</div>
+        <div class="ia-step-body">Demande les corrections slide par slide (« agrandis le chiffre de la slide 3 », « raccourcis la phrase de la slide 5 »). Exporte ensuite les slides en images.</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 5 : Publie avant le 31</div>
+        <div class="ia-step-body">Publie entre le 15 et le 31 décembre, avec une légende qui raconte ce que cette année t'a appris et une question en fin de texte pour lancer les commentaires.</div>
+      </div>
+      <div class="ia-astuce">
+        <strong>Le détail qui change tout :</strong> sur la dernière slide, remplace « Merci pour cette année » par une question précise, comme « Et toi, quelle est ta victoire de 2026 ? ». Une question fait commenter, un merci fait seulement aimer.
+      </div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🧠</span>
+      <h2>Tips &amp; Bonnes Pratiques</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="tip-item">
+        <div class="tip-number">1</div>
+        <div class="tip-content">
+          <div class="tip-title">Filme tes coulisses dans l'appli Instagram</div>
+          <div class="tip-body">Pour tes stories de séance, utilise directement la caméra d'Instagram plutôt que la galerie. Tes contenus pourront porter le label « Capture », la marque d'un moment réel.</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">2</div>
+        <div class="tip-content">
+          <div class="tip-title">Dans le doute, étiquette</div>
+          <div class="tip-body">Un contenu étiqueté n'est jamais pénalisé. Un oubli répété peut sortir tout ton profil des recommandations.</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">3</div>
+        <div class="tip-content">
+          <div class="tip-title">Vérifie ta musique avant de publier</div>
+          <div class="tip-body">Avec un compte professionnel, toutes les musiques ne sont pas autorisées. Utilise la vérification de droits d'Edits quand elle est disponible, ou choisis un son original.</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">4</div>
+        <div class="tip-content">
+          <div class="tip-title">Mets tes projets clés en onglets dans Todoist</div>
+          <div class="tip-body">Depuis la mise à jour de novembre, tu peux placer n'importe quel projet, filtre ou étiquette dans les 5 onglets de l'application mobile. Mets « Aujourd'hui » et ton projet clients à portée de pouce.</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">5</div>
+        <div class="tip-content">
+          <div class="tip-title">Crée un modèle « nouveau client »</div>
+          <div class="tip-body">Dans Todoist, enregistre une fois pour toutes la liste des étapes d'accueil d'un client (questionnaire, premier rendez-vous, accès aux ressources). Les modèles sont désormais modifiables : tu les améliores au fil du temps.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINDSET -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🧭</span>
+      <h2>Mindset d'entrepreneur</h2>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">💡 Ce que font les grands entrepreneurs</div>
+      <div class="article-title">Le bilan d'année de Tim Ferriss : ton agenda dit la vérité</div>
+      <p class="article-body">
+        Plutôt que des bonnes résolutions, l'auteur et entrepreneur Tim Ferriss fait chaque fin d'année une « Past Year Review », une revue de l'année écoulée. En 30 à 60 minutes, il relit son agenda semaine par semaine et classe dans deux colonnes, positif et négatif, les personnes, activités et engagements qui lui ont donné le plus d'énergie ou lui en ont pris le plus.
+      </p>
+      <p class="article-body">
+        Il garde les 20 % les plus marquants de chaque colonne. Les positifs vont tout de suite dans l'agenda de l'année suivante, les négatifs deviennent sa liste « à ne plus faire ».
+      </p>
+      <div class="insight-box">
+        <strong>À appliquer cette semaine :</strong> pendant ta demi-journée de recul (on en parlait au N°12), ouvre ton agenda 2026. Repère les clients, les formats et les activités qui t'ont porté, et ceux qui t'ont épuisé. Programme dès maintenant deux moments positifs en 2027.
+      </div>
+    </div>
+
+    <!-- À TESTER CETTE SEMAINE -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🚀</span>
+      <h2>À tester cette semaine</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Passe en revue tes visuels récents</div>
+          <div class="check-sub">Ouvre ta grille et tes Reels des trois derniers mois. Repère chaque visuel IA qui pourrait passer pour une vraie photo, et ajoute l'étiquette ou remplace-le. Environ 15 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Filme une story avec la caméra d'Instagram</div>
+          <div class="check-sub">Ouvre Instagram, glisse vers la droite pour lancer la caméra et filme une coulisse de ta journée, sans passer par ta galerie. Environ 2 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Abonné ChatGPT Plus ? Confie une première mission à ton dot</div>
+          <div class="check-sub">Sur chatgpt.com/dots/start, crée ton dot et demande-lui un brief du matin à partir de ton agenda. Connecte uniquement l'agenda pour commencer, et règle-le pour qu'il te demande ton accord avant tout envoi. Environ 15 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Sauvegarde tes projets Claude Design</div>
+          <div class="check-sub">Dans Claude, ouvre Design depuis la barre latérale, vérifie que tes projets y sont, et exporte en PDF ceux que tu veux garder. Avant le 14 décembre. Environ 5 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Crée ton carrousel « Mon année 2026 »</div>
+          <div class="check-sub">Suis les 5 étapes du Passage à l'action dans Claude Design, puis programme la publication entre le 15 et le 31 décembre. Environ 30 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Personnalise tes onglets Todoist</div>
+          <div class="check-sub">Dans les paramètres de l'application mobile Todoist, ouvre la personnalisation de la navigation et remplace un des 5 onglets par ton projet clients. Environ 3 min.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- À RETENIR -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🎯</span>
+      <h2>À retenir</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="retenir-box">
+        <h3>📌 Les signaux de la semaine</h3>
+        <ul class="retenir-list">
+          <li>Un contenu IA réaliste sans étiquette n'est plus recommandé, et la récidive peut toucher tout ton profil.</li>
+          <li>Le label « Capture » valorise ce qui est filmé en vrai dans Instagram.</li>
+          <li>Les Dots de ChatGPT, ouverts aux abonnés Plus en France, travaillent pour toi même en ton absence.</li>
+          <li>Claude Design vit désormais dans Claude : l'ancien site ferme le 14 décembre.</li>
+          <li>Notion transcrit et résume tes appels, à condition d'avoir l'accord de ton interlocuteur.</li>
+        </ul>
+        <div class="retenir-key">Utilise l'IA pour gagner du temps, jamais pour faire semblant : le réel devient ton meilleur levier de visibilité.</div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bar"></div>
+    <a href="https://www.skool.com/promentor-labs-6308?c=7c189ec6612642d99818b7c14a3d04b9" class="footer-cta" target="_blank">💬 Une question ? Pose-la dans la communauté</a>
+    <p class="footer-tagline">Le Brief proMENTOR — La veille qui fait gagner du temps aux coachs.</p>
+    <p class="footer-legal">© 2026 proMENTOR / FitCinetik — Michael Boulle — Diffusion gratuite</p>
+  </footer>
+
+</div><!-- /journal -->
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const scrollHeight = doc.scrollHeight - doc.clientHeight;
+    const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Accordéon Instagram
+  function toggleAccordion(btn) {
+    btn.classList.toggle('open');
+    btn.nextElementSibling.classList.toggle('open');
+  }
+
+  // Accordéon IA
+  function toggleAccordionIA(btn) {
+    btn.classList.toggle('open');
+    btn.nextElementSibling.classList.toggle('open');
+  }
+
+  // Checklist
+  function toggleCheck(item) {
+    item.querySelector('.check-box').classList.toggle('checked');
+    item.classList.toggle('done');
+  }
+
+  // Glossaire
+  function toggleGloss(el) {
+    const def = el.nextElementSibling;
+    const isOpen = def.classList.contains('open');
+    document.querySelectorAll('.g-def.open').forEach(d => {
+      d.classList.remove('open');
+      d.previousElementSibling.classList.remove('active');
+    });
+    if (!isOpen) { def.classList.add('open'); el.classList.add('active'); }
+  }
+</script>
+</body>
+</html>
