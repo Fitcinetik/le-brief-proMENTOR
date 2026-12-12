@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Brief proMENTOR — N°14</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #48C1BC;
+      --teal-light: #e8f9f8;
+      --teal-dark: #2a8a86;
+      --black: #0D0D0D;
+      --dark: #1A1A1A;
+      --gray: #444444;
+      --gray-light: #f5f5f5;
+      --gray-mid: #e0e0e0;
+      --white: #ffffff;
+      --ia-bg: #0D0D1F;
+      --ia-card: #151525;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f0eeea;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--gray);
+      font-weight: 400;
+    }
+
+    /* PROGRESS BAR */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: var(--teal);
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* JOURNAL WRAPPER */
+    .journal {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--white);
+      box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+    }
+
+    /* MASTHEAD */
+    .masthead {
+      background: var(--black);
+      color: var(--white);
+      padding: 28px 32px 24px;
+    }
+    .masthead-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .masthead-logo span { color: var(--teal); }
+    .masthead-meta {
+      font-size: 12px;
+      color: #aaa;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .masthead-meta strong { color: var(--white); }
+    .masthead-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(72,193,188,0.15);
+      border: 1px solid rgba(72,193,188,0.3);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .masthead-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid #333;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .chip.active {
+      background: var(--teal);
+      color: var(--black);
+      border-color: var(--teal);
+      font-weight: 600;
+    }
+
+    /* CONTENT */
+    .content {
+      background: var(--white);
+      padding: 32px;
+    }
+
+    /* À LA UNE */
+    .une {
+      margin-bottom: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--gray-mid);
+    }
+    .une-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .une h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--black);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .une-sub {
+      font-size: 15px;
+      color: #888;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .alert-box {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 36px 0 22px;
+    }
+    .section-header .bar {
+      width: 4px;
+      height: 28px;
+      background: var(--teal);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .section-header .emoji { font-size: 18px; }
+    .section-header h2 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+    .section-header .pill {
+      font-size: 10px;
+      font-weight: 600;
+      background: var(--teal);
+      color: var(--black);
+      padding: 2px 8px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .section-sublabel {
+      font-size: 12px;
+      color: #999;
+      margin-top: -14px;
+      margin-bottom: 20px;
+      padding-left: 14px;
+    }
+
+    /* ARTICLE */
+    .article {
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--gray-mid);
+    }
+    .article:last-of-type { border-bottom: none; }
+    .kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .article-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .article-body {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--gray);
+      margin-bottom: 14px;
+    }
+    .insight-box {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      border-radius: 0 4px 4px 0;
+      margin-top: 14px;
+    }
+
+    /* ACCORDION */
+    .accordion-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: 1px solid var(--gray-mid);
+      color: var(--gray);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .accordion-toggle:hover { border-color: var(--teal); color: var(--teal-dark); }
+    .accordion-toggle .arrow { font-size: 10px; transition: transform 0.2s; }
+    .accordion-toggle.open .arrow { transform: rotate(180deg); }
+    .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .accordion-body.open { max-height: 800px; }
+    .accordion-inner { padding-top: 14px; }
+
+    /* QUOTE BOX */
+    .quote-box {
+      background: var(--black);
+      border-left: 3px solid var(--teal);
+      padding: 20px 22px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 16px;
+    }
+    .quote-box blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      color: var(--white);
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+    .quote-box cite {
+      font-size: 12px;
+      color: var(--teal);
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* TIPS */
+    .tip-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+    .tip-number {
+      width: 30px;
+      height: 30px;
+      background: var(--teal);
+      color: var(--black);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .tip-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 5px;
+    }
+    .tip-body {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--gray);
+    }
+
+    /* IA SECTION */
+    .ia-step {
+      background: var(--gray-light);
+      border-left: 3px solid var(--teal);
+      padding: 14px 16px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 10px;
+    }
+    .ia-step-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 5px;
+    }
+    .ia-step-body {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--gray);
+    }
+    .ia-insight-box {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      border-radius: 0 4px 4px 0;
+      margin-top: 14px;
+    }
+    .ia-astuce {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--teal-dark);
+      line-height: 1.65;
+      border-radius: 0 6px 6px 0;
+      margin-top: 16px;
+    }
+    .ia-astuce strong { display: block; margin-bottom: 4px; color: var(--teal-dark); }
+
+    /* CHECKLIST */
+    .check-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-mid);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--gray-mid);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.2s;
+    }
+    .check-box.checked { background: var(--teal); border-color: var(--teal); }
+    .tick { font-size: 12px; color: white; opacity: 0; transition: opacity 0.2s; }
+    .check-box.checked .tick { opacity: 1; }
+    .check-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 3px;
+    }
+    .check-sub {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.5;
+    }
+    .check-item.done .check-title { text-decoration: line-through; color: #aaa; }
+    .check-item.done .check-sub { opacity: 0.5; }
+
+    /* À RETENIR */
+    .retenir-box {
+      background: var(--teal);
+      padding: 24px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+    .retenir-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--black);
+      margin-bottom: 14px;
+    }
+    .retenir-list {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+    .retenir-list li {
+      font-size: 13px;
+      color: var(--black);
+      padding: 5px 0;
+      line-height: 1.55;
+    }
+    .retenir-list li::before {
+      content: "→ ";
+      font-weight: 700;
+    }
+    .retenir-key {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      border-top: 1px solid rgba(0,0,0,0.15);
+      padding-top: 14px;
+      line-height: 1.5;
+    }
+
+    /* IA SEPARATOR */
+    .ia-separator {
+      height: 3px;
+      background: var(--teal);
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--black);
+      padding: 28px 32px;
+      text-align: center;
+    }
+    .footer-bar { height: 3px; background: var(--teal); margin: -28px -32px 24px; }
+    .footer-cta {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--black);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 4px;
+      text-decoration: none;
+      margin-bottom: 14px;
+    }
+    .footer-tagline {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    .footer-legal {
+      font-size: 11px;
+      color: #444;
+    }
+
+    /* GLOSSAIRE */
+    .g {
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .g-def {
+      display: none;
+      background: var(--teal-light);
+      border: 1px solid var(--teal);
+      border-radius: 4px;
+      padding: 10px 13px;
+      font-size: 12px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      margin: 6px 0 4px;
+    }
+    .g-def.open { display: block; }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 680px) {
+      .content { padding: 22px 18px; }
+      .masthead { padding: 22px 18px 18px; }
+      .une h1 { font-size: 22px; }
+      .footer { padding: 22px 18px; }
+      .footer-bar { margin: -22px -18px 20px; }
+    }
+  </style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div class="journal">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-logo">Le Brief <span>proMENTOR</span></div>
+    <div class="masthead-meta">
+      14 décembre 2026 — <strong>N°14</strong> — GRATUIT
+    </div>
+    <div class="masthead-badge">⏱ 12 min de lecture</div>
+    <div class="masthead-chips">
+      <span class="chip active">Muse</span>
+      <span class="chip active">Instagram</span>
+      <span class="chip active">Claude</span>
+      <span class="chip active">Canva</span>
+      <span class="chip active">LinkedIn</span>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- À LA UNE -->
+    <section class="une reveal">
+      <div class="une-label">📰 À la une</div>
+      <h1>Muse est arrivé en France : l'IA de Meta qui agit à ta place.</h1>
+      <p class="une-sub">Depuis le 7 décembre, l'assistant de la maison mère d'Instagram est ouvert à tous les adultes en France, gratuitement pour la plupart des usages. Il ne se contente pas de répondre : il trie tes mails, prépare des réservations, fabrique de petits outils et t'aide à trouver tes idées de contenu.</p>
+      <div class="alert-box">
+        <strong>L'essentiel en une phrase :</strong> Muse peut te faire gagner un temps précieux sur l'administratif et l'inspiration, à condition de régler tes données dès l'installation et de valider chaque action avant qu'elle parte.
+      </div>
+    </section>
+
+    <!-- Article de une : Muse en détail -->
+    <div class="article reveal">
+      <div class="kicker">🧩 Muse en détail</div>
+      <div class="article-title">Ce que Muse sait faire, et ce qui manque encore en France</div>
+      <p class="article-body">
+        Muse est un <span class="g" onclick="toggleGloss(this)">agent IA</span><span class="g-def"><strong>Agent IA</strong> Une IA qui ne se contente pas de répondre : elle enchaîne des actions toute seule (chercher, comparer, remplir, préparer) pour atteindre l'objectif que tu lui as donné.</span>. Concrètement, chaque utilisateur dispose de son propre ordinateur dans le <span class="g" onclick="toggleGloss(this)">cloud</span><span class="g-def"><strong>Cloud</strong> Des serveurs sur Internet qui stockent tes fichiers ou font tourner des programmes à ta place. Ton téléphone peut être éteint, le travail continue.</span>, avec un navigateur. Tu lui confies une tâche, tu fermes l'application, il revient vers toi quand c'est fini ou quand il a besoin de ton accord.
+      </p>
+      <p class="article-body">
+        <strong>Statut :</strong> disponible en France et dans toute l'Union européenne depuis le 7 décembre, pour les plus de 18 ans, sur l'application Muse (iPhone et Android) et sur muse.ai. Gratuit pour la plupart des usages, des offres payantes sont en test.
+      </p>
+      <button class="accordion-toggle" onclick="toggleAccordion(this)">
+        <span class="arrow">▼</span> Ses possibilités, ses limites en France, et les réglages à faire
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <p class="article-body"><strong>Il se connecte à tes outils.</strong> Gmail, Outlook et ton compte Instagram font partie des <span class="g" onclick="toggleGloss(this)">connecteurs</span><span class="g-def"><strong>Connecteur</strong> Une autorisation que tu donnes à une IA pour lire ou agir dans une autre application (ta messagerie, ton agenda, ton compte Instagram). Tu peux la retirer à tout moment.</span> annoncés en France, ainsi que des enseignes partenaires comme Accor, Carrefour, Fnac, Darty, SeLoger ou leboncoin.</p>
+          <p class="article-body"><strong>Il se souvient.</strong> Muse garde une mémoire d'une conversation à l'autre, que tu peux consulter et corriger. Plus tu lui expliques ton activité, plus ses propositions sont justes.</p>
+          <p class="article-body"><strong>Il fabrique de petits outils.</strong> Un suivi de relances, un planning, un tableau de bord simple : tu décris ce dont tu as besoin, il le construit.</p>
+          <p class="article-body"><strong>Il demande avant d'agir.</strong> Selon Meta, rien n'est publié, envoyé ou payé sans ta validation.</p>
+          <p class="article-body"><strong>Pas encore en France :</strong> Muse dans tes messages privés Instagram (réservé pour l'instant aux États-Unis, au Canada, au Mexique, au Japon et à Singapour), la version dédiée aux petites entreprises avec ses connecteurs Notion, Canva ou Stripe (États-Unis et Canada), et les appels téléphoniques passés par Muse (États-Unis).</p>
+          <p class="article-body"><strong>Le réglage à faire tout de suite :</strong> l'utilisation de tes échanges pour entraîner l'IA de Meta est activée par défaut. Va dans Paramètres, Contrôle des données, et désactive l'option qui aide à améliorer les modèles d'IA.</p>
+        </div>
+      </div>
+      <div class="insight-box">
+        <strong>Dans ton business :</strong> Muse est un excellent assistant pour l'inspiration et les démarches en ligne. Ce n'est pas un outil de suivi client : aucun bilan, aucune donnée de santé ni information personnelle de tes clients ne doit y entrer.
+      </div>
+    </div>
+
+    <!-- NOUVEAUTÉS INSTAGRAM -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🆕</span>
+      <h2>Nouveautés Instagram</h2>
+    </div>
+
+    <!-- Article 1 : Edits Cloud -->
+    <div class="article reveal">
+      <div class="kicker">☁️ Edits</div>
+      <div class="article-title">Edits Cloud : tes projets vidéo à l'abri, ton téléphone allégé</div>
+      <p class="article-body">
+        Le 10 décembre, Meta a ajouté un espace de stockage en ligne à Edits, son application de montage. Tu choisis les projets à sauvegarder et ceux à retirer du téléphone pour libérer de la place. Un projet sauvegardé se reprend là où tu l'avais laissé, même sur un nouveau téléphone. Un même clip utilisé dans plusieurs projets n'est stocké qu'une fois.
+      </p>
+      <p class="article-body">
+        <strong>Statut :</strong> 10 Go gratuits sur iPhone et Android. Une offre payante, Edits Plus, monte à 200 Go et relève les limites des fonctions IA (transitions automatiques, assistant d'idées). Meta n'a pas publié de liste de pays : vérifie dans ton application si l'option apparaît. L'accès à tes projets depuis l'ordinateur est annoncé, mais pas encore disponible.
+      </p>
+      <div class="insight-box">
+        <strong>À mettre en place :</strong> range tes projets par série (un projet par format récurrent, comme « Conseil du lundi » ou « Coulisses »), sauvegarde-les dans le cloud et supprime les rushs bruts de ta galerie. Ton prochain Reel ne sera plus bloqué par un téléphone plein.
+      </div>
+    </div>
+
+    <!-- Article 2 : Recherche dans les enregistrés -->
+    <div class="article reveal">
+      <div class="kicker">🔎 Enregistrements</div>
+      <div class="article-title">Tes publications enregistrées deviennent enfin une banque d'idées</div>
+      <p class="article-body">
+        Instagram ajoute une barre de recherche dans tes publications enregistrées. Plus besoin de faire défiler des centaines de posts pour retrouver ce carrousel qui t'avait inspiré il y a trois mois.
+      </p>
+      <p class="article-body">
+        <strong>Statut :</strong> disponible sur iPhone, en cours de déploiement. Le calendrier pour Android n'est pas précisé.
+      </p>
+      <div class="insight-box">
+        <strong>L'astuce :</strong> crée une collection « Idées » et enregistre chaque contenu qui te parle. Quand tu cherches un sujet, tape un mot-clé (« sommeil », « reprise », « motivation ») et tu as tes sources d'inspiration en deux secondes.
+      </div>
+    </div>
+
+    <!-- SIGNAL STRATÉGIQUE -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🗣️</span>
+      <h2>Signal Stratégique</h2>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">📣 Parole au CEO</div>
+      <div class="article-title">La méthode du patron d'Instagram pour trouver ses idées avec une IA</div>
+      <div class="quote-box">
+        <blockquote>« If you're trying to come up with more ideas, telling [Muse] what your goal is, then asking it for 10, 20, 30, 50 ideas »</blockquote>
+        <cite>— Adam Mosseri, directeur d'Instagram (novembre 2026)</cite>
+      </div>
+      <p class="article-body">
+        En clair : si tu cherches des idées, explique ton objectif à Muse, puis demande-lui 10, 20, 30 ou 50 idées.
+      </p>
+      <p class="article-body">
+        Mosseri détaille ensuite sa méthode. On dit à l'IA ce qui plaît et ce qui ne plaît pas, et on recommence jusqu'à obtenir le bon angle. On lui fait analyser ce qui a marché ou non dans ses anciennes publications, classées par catégorie. Et on lui demande quelles tendances montent en ce moment pour son audience ou son secteur, pas seulement sur Instagram, pour repérer les conversations à rejoindre.
+      </p>
+      <div class="insight-box">
+        <strong>Ce que ça change pour toi :</strong> le patron d'Instagram ne demande pas à l'IA d'écrire tes posts. Il s'en sert pour produire beaucoup d'idées, trier et observer. Le choix final, ton angle et ta voix restent les tiens. Cette méthode marche avec Muse, mais aussi avec Claude ou ChatGPT.
+      </div>
+    </div>
+
+    <!-- OUTILS -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🛠️</span>
+      <h2>Outils</h2>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">🎨 Canva</div>
+      <div class="article-title">Cora : tout Canva piloté par une seule demande</div>
+      <p class="article-body">
+        Le 8 décembre, Canva a lancé Cora, un assistant IA qui utilise toutes les fonctions de Canva à partir d'une simple phrase, écrite ou dictée : post, présentation, page web animée, graphique, vidéo, ou déclinaison d'un visuel pour d'autres réseaux. Il comprend le français et peut appliquer ton kit de marque.
+      </p>
+      <p class="article-body">
+        <strong>Statut :</strong> inclus dans Canva Gratuit, Pro et Business, avec un quota d'IA limité sur l'offre gratuite. Déploiement progressif : ton compte ne l'a peut-être pas encore. Pour le lancer, ouvre Canva, clique sur Cora dans le panneau latéral, décris ce que tu veux, ajoute ton kit de marque avec le bouton « + », puis choisis le mode Standard pour un simple post.
+      </p>
+      <div class="insight-box">
+        <strong>Cas d'usage :</strong> « Transforme mon dernier carrousel en 3 stories et une bannière LinkedIn, avec mon kit de marque. » Un contenu, quatre formats, en quelques minutes. Relis toujours les textes : l'IA peut reformuler un message que tu avais pesé au mot près.
+      </div>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">📅 Google Agenda</div>
+      <div class="article-title">Relance en un clic ceux qui n'ont pas confirmé ta séance</div>
+      <p class="article-body">
+        Depuis cette semaine, le bouton « Envoyer un e-mail aux invités » de Google Agenda ouvre un vrai brouillon Gmail. Tu peux cibler uniquement les invités qui ont répondu Oui, Non, Peut-être, ou qui n'ont pas encore répondu, ajouter une pièce jointe et programmer l'envoi.
+      </p>
+      <p class="article-body">
+        <strong>Statut :</strong> déployé sur la version web, comptes Google personnels compris.
+      </p>
+      <div class="insight-box">
+        <strong>Pour tes ateliers :</strong> la veille d'une séance collective, ouvre l'événement, clique sur l'enveloppe, coche « Sans réponse », rédige un rappel chaleureux et programme-le pour 19 h. Moins de places vides, zéro relance oubliée.
+      </div>
+    </div>
+
+    <!-- INTELLIGENCE ARTIFICIELLE -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🤖</span>
+      <h2>Intelligence Artificielle</h2>
+      <span class="pill">NOUVEAU</span>
+    </div>
+    <p class="section-sublabel">Épisode 14 : Muse ou Claude, et l'agent que Claude prépare</p>
+
+    <!-- IA 1 : Muse ou Claude -->
+    <div class="article reveal">
+      <div class="kicker">⚖️ Le comparatif</div>
+      <div class="article-title">Muse ou Claude : lequel utiliser, et pour quoi ?</div>
+      <p class="article-body">
+        C'est la question que l'on va te poser cette semaine. Ma réponse : pas l'un ou l'autre. Les deux n'ont pas le même point fort.
+      </p>
+      <button class="accordion-toggle" onclick="toggleAccordionIA(this)">
+        <span class="arrow">▼</span> Le comparatif point par point
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <p class="article-body"><strong>Point fort.</strong> Muse agit à ta place sur le web : réserver, remplir, commander, trier tes mails. Claude excelle pour produire et organiser : documents, plans, tableaux, analyses, travail sur tes fichiers.</p>
+          <p class="article-body"><strong>Instagram.</strong> Muse propose un connecteur Instagram. Claude n'en a pas de natif.</p>
+          <p class="article-body"><strong>Mail et agenda.</strong> Muse se connecte à Gmail et Outlook. Claude se connecte à Gmail, Google Agenda, Notion et d'autres outils.</p>
+          <p class="article-body"><strong>Travail récurrent.</strong> Muse avance en arrière-plan et revient vers toi. Claude, avec Cowork, exécute des tâches planifiées chaque jour ou chaque semaine, même ordinateur fermé.</p>
+          <p class="article-body"><strong>Données.</strong> Sur Muse, l'entraînement de l'IA sur tes échanges est activé par défaut : à couper. Sur Claude, vérifie le réglage de confidentialité dans tes paramètres.</p>
+        </div>
+      </div>
+      <p class="article-body">
+        <strong>Ce qui arrive :</strong> le 10 décembre, Anthropic a ouvert Claude Duet dans plus de 150 pays. C'est un agent qui surveille ton mail et ton agenda, prend des tâches en charge sans que tu le demandes et t'envoie un point chaque matin. Il demande toujours avant un paiement ou une suppression. L'Europe est annoncée « ensuite », sans date : rien à installer pour l'instant en France.
+      </p>
+      <p class="article-body">
+        <strong>Côté image :</strong> Google a sorti Nano Banana 3 le 8 décembre dans l'application Gemini. Tu enregistres un style à partir de tes visuels, de tes couleurs et de ta police, puis tu l'appelles dans une demande avec @nomdetonstyle. La disponibilité en France n'est pas précisée par Google.
+      </p>
+      <div class="ia-insight-box">
+        <strong>Ce que ça veut dire pour toi :</strong> utilise Muse pour les idées Instagram et les démarches en ligne, Claude pour structurer, rédiger et organiser ton business. Et pour un visuel réaliste créé par IA, l'étiquette reste obligatoire sur Instagram (on en parlait au N°13).
+      </div>
+    </div>
+
+    <!-- IA 2 : Passage à l'action -->
+    <div class="article reveal">
+      <div class="kicker">🎯 Passage à l'action</div>
+      <div class="article-title">Ta semaine de contenu avec Muse, selon la méthode Mosseri</div>
+      <p class="article-body">Environ 25 minutes, sur ton téléphone. Prérequis : l'application Muse et un compte Meta. Si tu préfères Claude, les étapes 2 à 5 fonctionnent à l'identique.</p>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 1 : Installe et sécurise</div>
+        <div class="ia-step-body">Télécharge Muse, connecte-toi, puis va dans Paramètres, Contrôle des données, et désactive l'utilisation de tes échanges pour améliorer les modèles d'IA. Ne connecte aucun moyen de paiement pour cet exercice.</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 2 : Donne ton objectif</div>
+        <div class="ia-step-body">Écris : « J'accompagne [ta cible] pour [ton résultat]. Ce mois-ci, mon objectif sur Instagram est de [attirer de nouveaux abonnés / rassurer / remplir mon atelier de janvier]. Retiens ces informations pour la suite. »</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 3 : Demande 30 idées</div>
+        <div class="ia-step-body">« Propose-moi 30 idées de Reels et de carrousels, classées en trois groupes : attirer, rassurer, vendre. Une ligne par idée, avec l'accroche des 3 premières secondes. »</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 4 : Trie et affine</div>
+        <div class="ia-step-body">Réponds : « Je garde les idées 3, 8, 12, 17 et 24. Je n'aime pas les idées trop générales. Propose 10 variantes plus précises dans l'esprit de celles que j'ai gardées. » Recommence une fois si besoin.</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 5 : Vérifie les tendances</div>
+        <div class="ia-step-body">Termine par : « Quelles conversations montent en ce moment sur les réseaux autour de [ton thème] ? Lesquelles de mes idées s'y rattachent ? » Choisis tes 3 sujets de la semaine et note-les dans ton planning.</div>
+      </div>
+      <div class="ia-astuce">
+        <strong>Astuce de pro :</strong> l'IA fournit le volume, toi le tri. Plus tu expliques pourquoi tu rejettes une idée (« trop vague », « pas mon public », « déjà vu partout »), plus la série suivante te ressemble.
+      </div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🧠</span>
+      <h2>Tips &amp; Bonnes Pratiques</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="tip-item">
+        <div class="tip-number">1</div>
+        <div class="tip-content">
+          <div class="tip-title">LinkedIn : le gras arrive, abandonne les générateurs</div>
+          <div class="tip-body">LinkedIn déploie le gras dans le texte des posts et un aperçu avant publication. Dès que tu l'as, oublie les sites qui transforment ton texte en caractères spéciaux : ils sont mal lus par les lecteurs d'écran et par la recherche.</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">2</div>
+        <div class="tip-content">
+          <div class="tip-title">Une tâche, une session dans Cowork</div>
+          <div class="tip-body">Chaque réponse de Claude relit tout l'historique de la session, ce qui consomme des <span class="g" onclick="toggleGloss(this)">tokens</span><span class="g-def"><strong>Token</strong> Un petit morceau de texte (souvent une partie de mot) que l'IA lit ou écrit. Ta limite d'utilisation se calcule en tokens : plus il y a de texte à relire, plus elle baisse vite.</span>. Quand une conversation s'allonge, demande un résumé des décisions prises et repars dans une session neuve avec ce résumé.</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">3</div>
+        <div class="tip-content">
+          <div class="tip-title">Corrige ta demande au lieu d'ajouter un message</div>
+          <div class="tip-body">Si la réponse de Claude ne te convient pas, modifie ton message d'origine plutôt que d'envoyer « non, plutôt comme ça ». Tu évites d'empiler des corrections qui alourdissent chaque échange.</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">4</div>
+        <div class="tip-content">
+          <div class="tip-title">Todoist : une échéance pour plusieurs tâches d'un coup</div>
+          <div class="tip-body">Sur ordinateur, sélectionne plusieurs tâches et appuie sur la touche D : elles reçoivent toutes la même échéance. Idéal pour préparer ta liste de clôture d'année.</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">5</div>
+        <div class="tip-content">
+          <div class="tip-title">Tes réponses sont aussi des contenus</div>
+          <div class="tip-body">Meta l'a écrit noir sur blanc pour Threads : une réponse peut être recommandée à des personnes qui ne te suivent pas. Le principe vaut partout : un commentaire utile sous le post d'un autre compte de ta niche est une vitrine gratuite.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINDSET -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🧭</span>
+      <h2>Mindset d'entrepreneur</h2>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">💡 Ce que font les grands entrepreneurs</div>
+      <div class="article-title">Paul Graham protège ses demi-journées de création</div>
+      <p class="article-body">
+        Paul Graham, cofondateur de Y Combinator, l'incubateur qui a lancé Airbnb et Dropbox, a décrit en 2009 deux façons d'utiliser son temps. Le « manager » découpe sa journée en créneaux d'une heure. Le « créateur » a besoin de blocs d'au moins une demi-journée. Pour lui, une seule réunion au milieu de l'après-midi peut casser tout un bloc de création.
+      </p>
+      <p class="article-body">
+        Sa solution : regrouper ses rendez-vous en fin de journée, pour garder intacts ses longs moments de travail de fond.
+      </p>
+      <div class="insight-box">
+        <strong>À appliquer dès lundi :</strong> tu es à la fois créateur (contenus, programmes, offres) et manager (séances, appels, administratif). Choisis deux demi-journées par semaine sans aucun rendez-vous, bloque-les dans ton agenda jusqu'à fin janvier, et regroupe tes appels découverte sur les autres créneaux.
+      </div>
+    </div>
+
+    <!-- À TESTER CETTE SEMAINE -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🚀</span>
+      <h2>À tester cette semaine</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Installe Muse et coupe l'entraînement</div>
+          <div class="check-sub">Télécharge l'application Muse, puis va dans Paramètres, Contrôle des données, et désactive l'option qui aide à améliorer les modèles d'IA. Environ 5 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Fais l'exercice des 30 idées</div>
+          <div class="check-sub">Suis les 5 étapes du Passage à l'action dans Muse (ou Claude) et note tes 3 sujets de la semaine dans ton planning. Environ 25 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Libère ton téléphone avec Edits Cloud</div>
+          <div class="check-sub">Ouvre Edits, repère l'option de stockage dans le cloud, sauvegarde tes projets en cours et retire du téléphone ceux que tu n'utilises plus. Environ 10 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Décline un visuel avec Cora</div>
+          <div class="check-sub">Dans Canva, ouvre Cora depuis le panneau latéral et demande-lui d'adapter ton dernier carrousel en stories et en bannière LinkedIn avec ton kit de marque. Environ 10 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Programme une relance depuis Google Agenda</div>
+          <div class="check-sub">Sur ordinateur, ouvre ta prochaine séance collective, clique sur l'enveloppe, coche « Sans réponse » et programme un rappel pour la veille au soir. Environ 3 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Bloque tes deux demi-journées de création</div>
+          <div class="check-sub">Dans ton agenda, crée deux événements récurrents d'une demi-journée, intitulés « Création, pas de rendez-vous », jusqu'à fin janvier. Environ 3 min.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- À RETENIR -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🎯</span>
+      <h2>À retenir</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="retenir-box">
+        <h3>📌 Les signaux de la semaine</h3>
+        <ul class="retenir-list">
+          <li>Muse, l'agent IA de Meta, est disponible en France : utile pour les idées et les démarches, à condition de régler tes données.</li>
+          <li>Le patron d'Instagram utilise l'IA pour produire beaucoup d'idées et trier, pas pour écrire à sa place.</li>
+          <li>Edits Cloud et Canva Cora te font gagner du temps sur la production de tes contenus.</li>
+          <li>Claude prépare son propre agent proactif, Duet, pas encore ouvert en Europe.</li>
+          <li>LinkedIn ajoute le gras natif, Google Agenda simplifie tes relances.</li>
+        </ul>
+        <div class="retenir-key">L'IA te donne le volume et le temps libre : garde pour toi le choix, la voix et la relation.</div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bar"></div>
+    <a href="https://www.skool.com/promentor-labs-6308?c=7c189ec6612642d99818b7c14a3d04b9" class="footer-cta" target="_blank">💬 Une question ? Pose-la dans la communauté</a>
+    <p class="footer-tagline">Le Brief proMENTOR — La veille qui fait gagner du temps aux coachs.</p>
+    <p class="footer-legal">© 2026 proMENTOR / FitCinetik — Michael Boulle — Diffusion gratuite</p>
+  </footer>
+
+</div><!-- /journal -->
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const scrollHeight = doc.scrollHeight - doc.clientHeight;
+    const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Accordéon Instagram
+  function toggleAccordion(btn) {
+    btn.classList.toggle('open');
+    btn.nextElementSibling.classList.toggle('open');
+  }
+
+  // Accordéon IA
+  function toggleAccordionIA(btn) {
+    btn.classList.toggle('open');
+    btn.nextElementSibling.classList.toggle('open');
+  }
+
+  // Checklist
+  function toggleCheck(item) {
+    item.querySelector('.check-box').classList.toggle('checked');
+    item.classList.toggle('done');
+  }
+
+  // Glossaire
+  function toggleGloss(el) {
+    const def = el.nextElementSibling;
+    const isOpen = def.classList.contains('open');
+    document.querySelectorAll('.g-def.open').forEach(d => {
+      d.classList.remove('open');
+      d.previousElementSibling.classList.remove('active');
+    });
+    if (!isOpen) { def.classList.add('open'); el.classList.add('active'); }
+  }
+</script>
+</body>
+</html>
