@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Brief proMENTOR — N°15</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #48C1BC;
+      --teal-light: #e8f9f8;
+      --teal-dark: #2a8a86;
+      --black: #0D0D0D;
+      --dark: #1A1A1A;
+      --gray: #444444;
+      --gray-light: #f5f5f5;
+      --gray-mid: #e0e0e0;
+      --white: #ffffff;
+      --ia-bg: #0D0D1F;
+      --ia-card: #151525;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f0eeea;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--gray);
+      font-weight: 400;
+    }
+
+    /* PROGRESS BAR */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: var(--teal);
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* JOURNAL WRAPPER */
+    .journal {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--white);
+      box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+    }
+
+    /* MASTHEAD */
+    .masthead {
+      background: var(--black);
+      color: var(--white);
+      padding: 28px 32px 24px;
+    }
+    .masthead-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .masthead-logo span { color: var(--teal); }
+    .masthead-meta {
+      font-size: 12px;
+      color: #aaa;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .masthead-meta strong { color: var(--white); }
+    .masthead-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(72,193,188,0.15);
+      border: 1px solid rgba(72,193,188,0.3);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .masthead-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid #333;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .chip.active {
+      background: var(--teal);
+      color: var(--black);
+      border-color: var(--teal);
+      font-weight: 600;
+    }
+
+    /* CONTENT */
+    .content {
+      background: var(--white);
+      padding: 32px;
+    }
+
+    /* À LA UNE */
+    .une {
+      margin-bottom: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--gray-mid);
+    }
+    .une-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .une h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--black);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .une-sub {
+      font-size: 15px;
+      color: #888;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .alert-box {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 36px 0 22px;
+    }
+    .section-header .bar {
+      width: 4px;
+      height: 28px;
+      background: var(--teal);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .section-header .emoji { font-size: 18px; }
+    .section-header h2 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+    .section-header .pill {
+      font-size: 10px;
+      font-weight: 600;
+      background: var(--teal);
+      color: var(--black);
+      padding: 2px 8px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .section-sublabel {
+      font-size: 12px;
+      color: #999;
+      margin-top: -14px;
+      margin-bottom: 20px;
+      padding-left: 14px;
+    }
+
+    /* ARTICLE */
+    .article {
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--gray-mid);
+    }
+    .article:last-of-type { border-bottom: none; }
+    .kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .article-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .article-body {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--gray);
+      margin-bottom: 14px;
+    }
+    .insight-box {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      border-radius: 0 4px 4px 0;
+      margin-top: 14px;
+    }
+
+    /* ACCORDION */
+    .accordion-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: 1px solid var(--gray-mid);
+      color: var(--gray);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .accordion-toggle:hover { border-color: var(--teal); color: var(--teal-dark); }
+    .accordion-toggle .arrow { font-size: 10px; transition: transform 0.2s; }
+    .accordion-toggle.open .arrow { transform: rotate(180deg); }
+    .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .accordion-body.open { max-height: 800px; }
+    .accordion-inner { padding-top: 14px; }
+
+    /* QUOTE BOX */
+    .quote-box {
+      background: var(--black);
+      border-left: 3px solid var(--teal);
+      padding: 20px 22px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 16px;
+    }
+    .quote-box blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      color: var(--white);
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+    .quote-box cite {
+      font-size: 12px;
+      color: var(--teal);
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* TIPS */
+    .tip-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+    .tip-number {
+      width: 30px;
+      height: 30px;
+      background: var(--teal);
+      color: var(--black);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .tip-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 5px;
+    }
+    .tip-body {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--gray);
+    }
+
+    /* IA SECTION */
+    .ia-step {
+      background: var(--gray-light);
+      border-left: 3px solid var(--teal);
+      padding: 14px 16px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 10px;
+    }
+    .ia-step-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 5px;
+    }
+    .ia-step-body {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--gray);
+    }
+    .ia-insight-box {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      border-radius: 0 4px 4px 0;
+      margin-top: 14px;
+    }
+    .ia-astuce {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--teal-dark);
+      line-height: 1.65;
+      border-radius: 0 6px 6px 0;
+      margin-top: 16px;
+    }
+    .ia-astuce strong { display: block; margin-bottom: 4px; color: var(--teal-dark); }
+
+    /* CHECKLIST */
+    .check-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-mid);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--gray-mid);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.2s;
+    }
+    .check-box.checked { background: var(--teal); border-color: var(--teal); }
+    .tick { font-size: 12px; color: white; opacity: 0; transition: opacity 0.2s; }
+    .check-box.checked .tick { opacity: 1; }
+    .check-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 3px;
+    }
+    .check-sub {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.5;
+    }
+    .check-item.done .check-title { text-decoration: line-through; color: #aaa; }
+    .check-item.done .check-sub { opacity: 0.5; }
+
+    /* À RETENIR */
+    .retenir-box {
+      background: var(--teal);
+      padding: 24px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+    .retenir-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--black);
+      margin-bottom: 14px;
+    }
+    .retenir-list {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+    .retenir-list li {
+      font-size: 13px;
+      color: var(--black);
+      padding: 5px 0;
+      line-height: 1.55;
+    }
+    .retenir-list li::before {
+      content: "→ ";
+      font-weight: 700;
+    }
+    .retenir-key {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      border-top: 1px solid rgba(0,0,0,0.15);
+      padding-top: 14px;
+      line-height: 1.5;
+    }
+
+    /* IA SEPARATOR */
+    .ia-separator {
+      height: 3px;
+      background: var(--teal);
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--black);
+      padding: 28px 32px;
+      text-align: center;
+    }
+    .footer-bar { height: 3px; background: var(--teal); margin: -28px -32px 24px; }
+    .footer-cta {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--black);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 4px;
+      text-decoration: none;
+      margin-bottom: 14px;
+    }
+    .footer-tagline {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    .footer-legal {
+      font-size: 11px;
+      color: #444;
+    }
+
+    /* GLOSSAIRE */
+    .g {
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .g-def {
+      display: none;
+      background: var(--teal-light);
+      border: 1px solid var(--teal);
+      border-radius: 4px;
+      padding: 10px 13px;
+      font-size: 12px;
+      color: var(--teal-dark);
+      line-height: 1.6;
+      margin: 6px 0 4px;
+    }
+    .g-def.open { display: block; }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 680px) {
+      .content { padding: 22px 18px; }
+      .masthead { padding: 22px 18px 18px; }
+      .une h1 { font-size: 22px; }
+      .footer { padding: 22px 18px; }
+      .footer-bar { margin: -22px -18px 20px; }
+    }
+  </style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div class="journal">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-logo">Le Brief <span>proMENTOR</span></div>
+    <div class="masthead-meta">
+      21 décembre 2026 — <strong>N°15</strong> — GRATUIT
+    </div>
+    <div class="masthead-badge">⏱ 12 min de lecture</div>
+    <div class="masthead-chips">
+      <span class="chip active">Instagram</span>
+      <span class="chip active">Messages privés</span>
+      <span class="chip active">Claude</span>
+      <span class="chip active">Skydive</span>
+      <span class="chip active">LinkedIn</span>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- À LA UNE -->
+    <section class="une reveal">
+      <div class="une-label">📰 À la une</div>
+      <h1>« Lien en bio », « promo » : non, Instagram ne punit pas tes mots.</h1>
+      <p class="une-sub">Le 18 décembre, le patron d'Instagram a de nouveau démenti l'existence d'une liste secrète de mots interdits. Tu peux donc parler de tes offres clairement. Et si tu as un doute sur ta visibilité, un écran de ton application te répond en deux minutes.</p>
+      <div class="alert-box">
+        <strong>L'essentiel en une phrase :</strong> arrête de surveiller ton vocabulaire, vérifie le Statut de ton compte, puis consacre ton énergie à des contenus qui donnent envie de réagir.
+      </div>
+    </section>
+
+    <!-- Article de une -->
+    <div class="article reveal">
+      <div class="kicker">🚫 Idée reçue</div>
+      <div class="article-title">Pas de mots interdits, mais de vrais freins</div>
+      <p class="article-body">
+        Beaucoup de comptes évitent certains mots, ou remplacent des lettres par des chiffres, par peur d'être pénalisés par l'algorithme. Dans une vidéo publiée le 18 décembre et reprise par plusieurs médias, Adam Mosseri explique qu'il n'existe aucune liste de ce type. Il cite notamment « lien en bio », « promo » et « algorithme ».
+      </p>
+      <p class="article-body">
+        Un post qui présente une offre n'est donc pas pénalisé d'office. En revanche, des publications de vente trop insistantes ou sans idée finissent par lasser. Les gens réagissent moins, et c'est cette baisse de réactions qui réduit ta <span class="g" onclick="toggleGloss(this)">portée</span><span class="g-def"><strong>Portée</strong> Le nombre de personnes différentes qui ont vu ton contenu.</span>.
+      </p>
+      <button class="accordion-toggle" onclick="toggleAccordion(this)">
+        <span class="arrow">▼</span> Ce qui peut vraiment limiter ta visibilité
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <p class="article-body"><strong>Republier le contenu des autres.</strong> Un contenu repris avec seulement de petites retouches peut être écarté des recommandations, c'est-à-dire ne plus être proposé à ceux qui ne te suivent pas.</p>
+          <p class="article-body"><strong>Oublier l'étiquette IA.</strong> Un visuel ou une vidéo réaliste créé par IA, sans étiquette, n'est plus recommandé. On en parlait au N°13.</p>
+          <p class="article-body"><strong>Écrire une légende hors sujet.</strong> Une longue légende sans rapport avec l'image ou la vidéo peut aussi poser problème.</p>
+          <p class="article-body"><strong>Dans tous ces cas,</strong> ce n'est pas un mot isolé qui est en cause, mais le contenu lui-même.</p>
+        </div>
+      </div>
+      <div class="insight-box">
+        <strong>Dans ton business :</strong> écris les mots justes : « lien en bio », « offre », « places disponibles ». Une phrase claire et bien écrite inspire confiance. Un mot déguisé ressemble à une faute.
+      </div>
+    </div>
+
+    <!-- NOUVEAUTÉS INSTAGRAM -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🆕</span>
+      <h2>Nouveautés Instagram</h2>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">🩺 Visibilité</div>
+      <div class="article-title">Le Statut du compte : la réponse officielle, en deux minutes</div>
+      <p class="article-body">
+        Avant de croire à un <span class="g" onclick="toggleGloss(this)">shadowban</span><span class="g-def"><strong>Shadowban</strong> L'idée qu'Instagram réduirait en secret la visibilité d'un compte, sans le prévenir.</span>, regarde ce qu'Instagram dit de ton compte. Avec un compte professionnel, l'écran « Statut du compte » indique si tes contenus peuvent être recommandés à des personnes qui ne te suivent pas.
+      </p>
+      <p class="article-body">
+        <strong>Où le trouver :</strong> ouvre ton profil, touche le menu en haut à droite, descends jusqu'à la partie informations et assistance, puis touche « Statut du compte ». Ouvre ensuite la ligne consacrée aux recommandations.
+      </p>
+      <button class="accordion-toggle" onclick="toggleAccordion(this)">
+        <span class="arrow">▼</span> Comment lire le résultat, et quoi faire
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <p class="article-body"><strong>Tout est en ordre.</strong> Instagram ne signale aucun blocage. Cela ne garantit pas que tes contenus seront recommandés, mais tu sais où travailler : le sujet, l'accroche et la régularité.</p>
+          <p class="article-body"><strong>Un contenu est signalé.</strong> Ouvre-le et lis la raison. Selon le cas, tu peux le modifier, le supprimer ou demander un nouvel examen si tu penses que c'est une erreur.</p>
+          <p class="article-body"><strong>Ton profil est signalé.</strong> Instagram vérifie aussi ta photo de profil et ta bio. Si l'une des deux ne respecte pas ses règles (image choquante ou trop suggestive, par exemple), c'est tout ton compte qui peut ne plus être recommandé. Une photo professionnelle classique ne pose aucun souci. Tu as retouché ta vraie photo avec une IA ? Pas d'inquiétude : une amélioration légère ne pose pas de problème, tant que c'est bien toi.</p>
+          <p class="article-body"><strong>Bon à savoir :</strong> même sans recommandation, tes contenus restent visibles par tes abonnés.</p>
+        </div>
+      </div>
+      <p class="article-body">
+        <strong>Statut :</strong> la fonction n'est pas nouvelle, mais elle reste peu connue. Elle est disponible pour les comptes professionnels. Les intitulés peuvent varier légèrement selon ta version de l'application.
+      </p>
+      <div class="insight-box">
+        <strong>Le bon réflexe :</strong> fais ce contrôle une fois par mois, et à chaque chute brutale de tes vues. Tu remplaces une inquiétude par une information.
+      </div>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">💬 Messages privés</div>
+      <div class="article-title">Quatre questions pour accueillir tes prospects, même en séance</div>
+      <p class="article-body">
+        Quand quelqu'un ouvre une conversation avec toi pour la première fois, il ne sait pas toujours quoi écrire. Instagram te permet d'afficher jusqu'à quatre questions toutes prêtes. La personne touche celle qui l'intéresse et reçoit aussitôt la réponse que tu as rédigée.
+      </p>
+      <p class="article-body">
+        <strong>Pour l'activer :</strong> dans l'application, ouvre tes messages, touche le menu, puis « Outils » et « Questions fréquentes ». Active l'affichage des questions, ajoute la première, écris ta réponse et enregistre.
+      </p>
+      <button class="accordion-toggle" onclick="toggleAccordion(this)">
+        <span class="arrow">▼</span> Quatre questions et réponses à adapter
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <p class="article-body"><strong>1. « Comment se passe ton accompagnement ? »</strong><br>« Merci pour ton message ! On commence par un échange pour comprendre ta situation et ton objectif. Ensuite, je te propose un cadre adapté. Qu'est-ce que tu aimerais changer en premier ? »</p>
+          <p class="article-body"><strong>2. « Est-ce que c'est fait pour moi ? »</strong><br>« J'accompagne surtout [ta cible] qui veulent [objectif]. Dis-moi où tu en es aujourd'hui, et je te répondrai franchement si je suis la bonne personne. »</p>
+          <p class="article-body"><strong>3. « Est-ce possible à distance ? »</strong><br>« Oui / Non / En partie : [ton fonctionnement]. Tu es dans quelle ville ? »</p>
+          <p class="article-body"><strong>4. « Comment réserver un premier échange ? »</strong><br>« Le plus simple : choisis un créneau ici [ton lien]. Si aucun horaire ne te convient, écris-moi tes disponibilités. »</p>
+        </div>
+      </div>
+      <p class="article-body">
+        <strong>Statut :</strong> disponible gratuitement dans l'application, pour les comptes professionnels, créateur ou entreprise.
+      </p>
+      <div class="insight-box">
+        <strong>Pour toi, concrètement :</strong> termine chaque réponse par une question simple. La réponse automatique ouvre la porte, mais c'est toi qui mènes la conversation ensuite. Réponds personnellement dès que tu es disponible.
+      </div>
+    </div>
+
+    <!-- SIGNAL STRATÉGIQUE -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🗣️</span>
+      <h2>Signal Stratégique</h2>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">📣 Parole au CEO</div>
+      <div class="article-title">Dis clairement où cliquer, mais donne d'abord une bonne raison</div>
+      <div class="quote-box">
+        <blockquote>« it will not affect your reach one way or another »</blockquote>
+        <cite>— Adam Mosseri, directeur d'Instagram, à propos de « link in bio » (juillet 2025)</cite>
+      </div>
+      <p class="article-body">
+        En clair : écrire « lien en bio » ne change rien à ta portée, ni en bien ni en mal. Il le disait déjà en juillet 2025, et il vient de confirmer cette position en décembre.
+      </p>
+      <p class="article-body">
+        La vraie question n'est donc pas « ai-je le droit de vendre ? », mais « qu'ai-je apporté avant de proposer ? ». Un bon <span class="g" onclick="toggleGloss(this)">appel à l'action</span><span class="g-def"><strong>Appel à l'action</strong> La phrase qui dit au lecteur quoi faire ensuite : écrire un message, cliquer sur un lien, réserver un appel.</span> arrive après une idée utile, et il ne demande qu'une seule chose.
+      </p>
+      <p class="article-body">
+        <strong>Avant :</strong> « Nouvelle offre disponible, lien en bio ! »
+      </p>
+      <p class="article-body">
+        <strong>Après :</strong> « Tu reprends le sport après une longue pause ? Commence par deux séances courtes cette semaine, pas cinq. Si tu veux un cadre pour tenir, le lien pour en parler est en bio. »
+      </p>
+      <div class="insight-box">
+        <strong>Ce que ça change pour toi :</strong> tu peux parler de tes accompagnements sans te cacher. Donne un conseil complet, puis propose la suite en une phrase.
+      </div>
+    </div>
+
+    <!-- OUTILS -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🛠️</span>
+      <h2>Outils</h2>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">🎙️ Productivité</div>
+      <div class="article-title">Écris à la voix dans presque toutes tes applications, avec Claude</div>
+      <p class="article-body">
+        Depuis le 17 décembre, l'application Claude pour ordinateur propose Quick write. Tu places ton curseur dans un mail, une légende ou un document, tu maintiens une touche et tu parles. Claude retire les hésitations et écrit le texte à cet endroit.
+      </p>
+      <button class="accordion-toggle" onclick="toggleAccordion(this)">
+        <span class="arrow">▼</span> L'activer en trois étapes
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <p class="article-body"><strong>1.</strong> Installe ou mets à jour l'application Claude sur ton ordinateur, puis ouvre les paramètres et la partie consacrée à l'application de bureau.</p>
+          <p class="article-body"><strong>2.</strong> Dans la section Quick write, active la dictée partout (« Dictate anywhere »). Sur Mac, autorise le micro et l'accessibilité quand l'ordinateur te le demande.</p>
+          <p class="article-body"><strong>3.</strong> Clique là où tu veux écrire, maintiens la touche Commande droite sur Mac ou Ctrl droite sur Windows, parle, puis relâche.</p>
+        </div>
+      </div>
+      <p class="article-body">
+        <strong>Statut :</strong> en <span class="g" onclick="toggleGloss(this)">bêta</span><span class="g-def"><strong>Bêta</strong> Une version déjà utilisable, mais encore en rodage : elle peut changer ou faire quelques erreurs.</span>, en cours de déploiement sur Mac, Windows et Linux, formule gratuite comprise. Les formules Team et Enterprise n'y ont pas encore accès. Le français est pris en charge, en bêta lui aussi : relis avant d'envoyer.
+      </p>
+      <p class="article-body">
+        <strong>Confidentialité :</strong> Claude écoute uniquement pendant que tu maintiens la touche. L'audio n'est pas conservé, mais le texte dicté l'est. N'y mets donc aucune information de santé ni aucun détail qui permettrait d'identifier un client.
+      </p>
+      <div class="insight-box">
+        <strong>À utiliser dès demain :</strong> juste après un appel découverte, dicte ton message de suivi pendant que tout est frais : merci, ce que tu as retenu de son objectif, prochaine étape. Tu relis, tu envoies, c'est fait.
+      </div>
+    </div>
+
+    <!-- INTELLIGENCE ARTIFICIELLE -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🤖</span>
+      <h2>Intelligence Artificielle</h2>
+      <span class="pill">NOUVEAU</span>
+    </div>
+    <p class="section-sublabel">Épisode 15 : l'IA qui prend la souris, et ta voix transformée en contenus</p>
+
+    <div class="article reveal">
+      <div class="kicker">🖱️ ChatGPT</div>
+      <div class="article-title">Skydive : ChatGPT utilise ton ordinateur sous tes yeux</div>
+      <p class="article-body">
+        OpenAI a lancé Skydive le 14 décembre sur Mac, puis le 18 sur Windows. Tu dis ou tu écris ce que tu veux. ChatGPT regarde ton écran en direct, clique, tape et passe d'une application à l'autre pendant que tu suis ce qu'il fait.
+      </p>
+      <button class="accordion-toggle" onclick="toggleAccordionIA(this)">
+        <span class="arrow">▼</span> Qui y a accès en France aujourd'hui
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-inner">
+          <p class="article-body"><strong>ChatGPT gratuit et Plus :</strong> non. L'essai offert pour les fêtes aux abonnés Plus ne concerne pas l'Europe.</p>
+          <p class="article-body"><strong>ChatGPT Pro :</strong> pas encore. OpenAI dit y travailler, sans donner de date.</p>
+          <p class="article-body"><strong>ChatGPT Business, siège Standard :</strong> jusqu'à une heure offerte par semaine, jusqu'au 2 janvier.</p>
+          <p class="article-body"><strong>ChatGPT Business, siège Premium :</strong> oui, c'est inclus.</p>
+        </div>
+      </div>
+      <p class="article-body">
+        Pour la plupart d'entre nous, il n'y a donc rien à installer cette semaine. Mais la direction est claire : après les IA qui répondent, voici celles qui manipulent tes logiciels à ta place.
+      </p>
+      <div class="ia-insight-box">
+        <strong>À garder en tête :</strong> une IA qui voit ton écran voit tout ce qui s'y trouve. Le jour où tu y auras accès, ferme d'abord tes dossiers clients, ta messagerie et ta banque, et commence par une tâche sans risque, comme ranger un dossier d'images.
+      </div>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">🎯 Passage à l'action</div>
+      <div class="article-title">Une idée dictée, trois contenus prêts à relire</div>
+      <p class="article-body">Environ 25 minutes. Prérequis : Claude, sur téléphone ou ordinateur, même en version gratuite. L'idée, l'expérience et les conseils viennent de toi. Claude met en forme.</p>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 1 : Choisis une vraie question</div>
+        <div class="ia-step-body">Reprends une question qu'un client ou un prospect t'a posée récemment. Exemple : « Je n'ai que 30 minutes par semaine, est-ce que ça vaut le coup ? » N'indique jamais son nom.</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 2 : Réponds à voix haute</div>
+        <div class="ia-step-body">Dans Claude, touche le micro et parle deux à trois minutes, comme si la personne était en face de toi : ta réponse, un exemple vécu, l'erreur que tu vois souvent et ton premier conseil.</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 3 : Demande tes trois formats</div>
+        <div class="ia-step-body">Ajoute : « À partir de ce que je viens de dire, et sans rien inventer, prépare : 1) un script de Reel de 30 secondes avec trois accroches au choix ; 2) un carrousel de 6 slides, une idée par slide ; 3) un post LinkedIn de 150 mots. Garde mes mots et mon ton. Si une information te manque, pose-moi la question. »</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 4 : Corrige ce qui ne te ressemble pas</div>
+        <div class="ia-step-body">Supprime les phrases que tu ne dirais jamais. Vérifie chaque conseil et chaque chiffre. Ajoute un détail que toi seul peux raconter : c'est lui qui rend le contenu crédible.</div>
+      </div>
+      <div class="ia-step">
+        <div class="ia-step-title">Étape 5 : Répartis sur la semaine</div>
+        <div class="ia-step-body">Mets les trois publications dans ton agenda, à trois jours différents. Une seule réflexion, trois occasions d'être vu.</div>
+      </div>
+      <div class="ia-astuce">
+        <strong>Astuce de pro :</strong> garde ta consigne de l'étape 3 dans une note. La semaine prochaine, il te suffira d'une nouvelle question et de ta voix.
+      </div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🧠</span>
+      <h2>Tips &amp; Bonnes Pratiques</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="tip-item">
+        <div class="tip-number">1</div>
+        <div class="tip-content">
+          <div class="tip-title">LinkedIn : épingle le commentaire qui compte</div>
+          <div class="tip-body">Les commentaires épinglés sont de retour. Sous ton post, touche les trois points d'un commentaire, puis l'option pour l'épingler. Mets en avant une question qui relance l'échange, une précision utile ou ton lien.</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">2</div>
+        <div class="tip-content">
+          <div class="tip-title">Claude : regroupe tes demandes</div>
+          <div class="tip-body">Un seul message complet, avec le contexte, la cible, le format et la longueur, vaut mieux que cinq petits allers-retours. Tu obtiens une meilleure première version et tu préserves ta limite d'utilisation.</div>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-number">3</div>
+        <div class="tip-content">
+          <div class="tip-title">Claude : adapte l'effort à la tâche</div>
+          <div class="tip-body">Si ta version propose un réglage d'effort, garde celui par défaut au quotidien. Baisse-le quand les réponses sont trop bavardes, monte-le quand Claude oublie des consignes. Un effort plus bas consomme moins.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINDSET -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🧭</span>
+      <h2>Mindset d'entrepreneur</h2>
+    </div>
+
+    <div class="article reveal">
+      <div class="kicker">💡 Ce que font les grands entrepreneurs</div>
+      <div class="article-title">Derek Sivers : un oui franc, sinon c'est non</div>
+      <p class="article-body">
+        Derek Sivers a fondé CD Baby, une plateforme qui a aidé des milliers de musiciens indépendants à vendre leur musique. Débordé par les sollicitations, il a adopté un filtre simple, devenu un livre en 2020 : si une proposition ne t'inspire pas un « hell yeah! », un vrai oui enthousiaste, refuse-la.
+      </p>
+      <p class="article-body">
+        L'intérêt n'est pas de dire non à tout. C'est de garder de la place pour les quelques projets qui comptent vraiment. Ce filtre s'applique aux nouvelles opportunités, pas à tes obligations ni à tes engagements envers tes clients.
+      </p>
+      <div class="insight-box">
+        <strong>Avant que janvier se remplisse :</strong> relis ton agenda du mois prochain. Pour chaque collaboration, formation ou rendez-vous facultatif, demande-toi : « si on me le proposait aujourd'hui, est-ce que je dirais oui avec envie ? » Retire celui qui t'enthousiasme le moins.
+      </div>
+    </div>
+
+    <!-- À TESTER CETTE SEMAINE -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🚀</span>
+      <h2>À tester cette semaine</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Contrôle ton Statut du compte</div>
+          <div class="check-sub">Sur Instagram : profil, menu en haut à droite, « Statut du compte », puis la ligne sur les recommandations. Environ 2 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Installe tes quatre questions fréquentes</div>
+          <div class="check-sub">Sur Instagram : messages, menu, « Outils », « Questions fréquentes ». Adapte les quatre modèles du Brief. Environ 15 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Active la dictée sur ton ordinateur</div>
+          <div class="check-sub">Dans l'application Claude : paramètres, application de bureau, section Quick write. Dicte ensuite un vrai message de suivi. Environ 5 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Transforme une question en trois contenus</div>
+          <div class="check-sub">Suis les cinq étapes du Passage à l'action dans Claude, puis place les trois publications dans ton agenda. Environ 25 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Épingle un commentaire sur LinkedIn</div>
+          <div class="check-sub">Ouvre ton dernier post, ajoute une question ouverte en commentaire, touche les trois points et épingle-la. Environ 2 min.</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="tick">✓</span></div>
+        <div class="check-text">
+          <div class="check-title">Allège ton mois de janvier</div>
+          <div class="check-sub">Dans ton agenda, repère un engagement facultatif qui ne t'enthousiasme plus, puis annule-le ou reporte-le avec un message courtois. Environ 10 min.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- À RETENIR -->
+    <div class="section-header reveal">
+      <div class="bar"></div>
+      <span class="emoji">🎯</span>
+      <h2>À retenir</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="retenir-box">
+        <h3>📌 Les signaux de la semaine</h3>
+        <ul class="retenir-list">
+          <li>Instagram n'a pas de liste de mots interdits : parle de tes offres avec des mots clairs.</li>
+          <li>Le Statut du compte te dit si tes contenus peuvent être recommandés.</li>
+          <li>Quatre questions fréquentes suffisent pour accueillir un prospect quand tu es en séance.</li>
+          <li>Claude écrit sous ta dictée dans presque toutes tes applications, même en version gratuite.</li>
+          <li>Le Brief fait une pause le 28 décembre et revient le lundi 4 janvier. Belles fêtes à toi !</li>
+        </ul>
+        <div class="retenir-key">Moins de suppositions, plus de conversations : vérifie, parle clairement, puis passe à l'action.</div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bar"></div>
+    <a href="https://www.skool.com/promentor-labs-6308?c=7c189ec6612642d99818b7c14a3d04b9" class="footer-cta" target="_blank">💬 Une question ? Pose-la dans la communauté</a>
+    <p class="footer-tagline">Le Brief proMENTOR — La veille qui fait gagner du temps aux coachs.</p>
+    <p class="footer-legal">© 2026 proMENTOR / FitCinetik — Michael Boulle — Diffusion gratuite</p>
+  </footer>
+
+</div><!-- /journal -->
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const scrollHeight = doc.scrollHeight - doc.clientHeight;
+    const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Accordéon Instagram
+  function toggleAccordion(btn) {
+    btn.classList.toggle('open');
+    btn.nextElementSibling.classList.toggle('open');
+  }
+
+  // Accordéon IA
+  function toggleAccordionIA(btn) {
+    btn.classList.toggle('open');
+    btn.nextElementSibling.classList.toggle('open');
+  }
+
+  // Checklist
+  function toggleCheck(item) {
+    item.querySelector('.check-box').classList.toggle('checked');
+    item.classList.toggle('done');
+  }
+
+  // Glossaire
+  function toggleGloss(el) {
+    const def = el.nextElementSibling;
+    const isOpen = def.classList.contains('open');
+    document.querySelectorAll('.g-def.open').forEach(d => {
+      d.classList.remove('open');
+      d.previousElementSibling.classList.remove('active');
+    });
+    if (!isOpen) { def.classList.add('open'); el.classList.add('active'); }
+  }
+</script>
+</body>
+</html>
